@@ -763,7 +763,7 @@ tpQ(){const p=S.p,c=p.c,T=S.teams,q=TPQ[c.qi];hb.innerHTML='';
  if(c.ph==='cd')return `${tpHead()}<div class="bdstage tpw" style="align-content:center;min-height:60vh"><p class="tpk k${q.k}" style="font-size:28px">${q.k?'لازم تختلفون':'لازم تتطابقون'}</p><div class="tpcd" id="tpcd" key="${c.cd}">${Math.max(1,Math.ceil(c.cd/1000))}</div></div>`;
  const cards=t=>`<div class="tpt" style="--tc:${col(t)}"><b>${esc(T[t].name)}</b><div class="pr">${c.pl[t].map((n,i)=>`<div class="tpn${c.ans[t][i]!=null?' done':''}"><span>${esc(n)}</span>${c.ans[t][i]!=null?'<i class="stamp">تمت</i>':''}</div>`).join('')}</div></div>`;
  return `${tpHead()}<div class="bdstage tpw"><p class="tpk k${q.k}">${q.k?'الاختلاف لا يفسد للود قضية':'انت معي ولا ضدي؟'}</p><p class="tprule">${q.k?'لازم تختلفون في الجواب عشان تاخذون النقطة':'لازم تجاوبون نفس الجواب عشان تاخذون النقطة'}</p>
- <div class="tptop"><div class="qrev">${esc(q.q)}</div><div class="tbox${c.left<=5000?' low':''}" id="tpt">${mmss(Math.ceil(c.left/1000))}</div></div>${q.o?`<div class="tpopts">${q.o.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+ <div class="tptop"><div class="qrev">${esc(q.q)}</div><div class="tbox${c.left<=5000?' low':''}" id="tpt">${mmss(Math.ceil(c.left/1000))}</div></div>
  <div class="tpteams">${cards(0)}${cards(1)}</div></div>
  <div class="jbar"><button class="ghost sm" id="tpShow">اكشف الحين</button></div>`},
 tpRev(){const p=S.p,c=p.c,T=S.teams,q=TPQ[c.qi],last=p.ri+1>=p.r&&p.sc[0]!==p.sc[1];hb.innerHTML='';
@@ -1154,7 +1154,7 @@ let CA={role:''};try{CA.role=localStorage.getItem('sw-carole')||''}catch(e){}
 let caLast='';function caRender(){const v=document.getElementById('caview');if(!(v&&S.screen==='cdApp'))return;const h=caView(),d0=document.getElementById('cadot');if(d0)d0.classList.toggle('on',!!(J.room&&J.tv));if(h===caLast&&v.innerHTML)return;caLast=h;const a=document.getElementById('pclue'),val=a?a.value:'',f=a&&document.activeElement===a;v.innerHTML=h;const b=document.getElementById('pclue');if(b){b.value=val;if(f)b.focus()}const d=document.getElementById('cadot');if(d)d.classList.toggle('on',!!(J.room&&J.tv))}
 function caView(){if(!J.room)return '';const tv=J.tv;if(!tv)return '<p class="cawait">متصل. افتح الشاشة الكبيرة على نفس المباراة…</p>';
  if(!CA.role)return `<h3 class="cah">وش دورك؟</h3><div class="carole"><button data-carole="giver"><b>✎</b>أنا لاعب</button><button data-carole="judge"><b>⚖</b>أنا الحكم</button></div>`;
- const sw='<div class="row" style="justify-content:center"><button class="ghost sm" id="caSwap">تغيير الدور</button></div>';
+ const sw=`<div class="row" style="justify-content:center;gap:8px"><button class="ghost sm" id="caSwap">→ رجوع (تغيير الدور)</button>${CA.role!=='judge'&&P.name?`<button class="ghost sm" id="pchange">تغيير اسمي (${esc(P.name)})</button>`:''}</div>`;
  const top=caScore(tv);
  if(tv.game==='code')return top+(CA.role==='judge'?caJudge(tv):caGiver(tv))+sw;
  if(CA.role!=='judge'){const T=tv.teams||[];if(P.t<0||!T[P.t]||!(T[P.t].m||[]).includes(P.name))return caGiver(tv)+sw}
@@ -1170,7 +1170,7 @@ function telePlayer(tv){const t=P.t,T=tv.teams||[],pl=tv.pl||[[],[]],mine=(pl[t]
  if(tv.ph==='cd')return head+'<div class="cabig">شوفوا الشاشة! 3، 2، 1…</div>';
  if(mine<0)return head+`<div class="pq" style="text-align:center"><b>${esc(tv.q)}</b></div><div class="cabig" style="font-size:22px">اسمك مو في الفريق، غيّر اسمك</div>`;
  if(tv.got[t][i])return head+`<div class="pq" style="text-align:center"><b>${esc(tv.q)}</b></div><div class="cabig" style="color:var(--g)">وصل جوابك 🤫</div><p class="note" style="text-align:center">لا تقوله لأحد، انتظر الكشف على الشاشة.</p>`;
- return head+`<p class="note" style="text-align:center">جاوب بدون ما تشوف جواب أحد · ⏱ ${esc(String(tv.left))}</p><div class="pq" style="text-align:center"><b style="font-size:28px">${esc(tv.q)}</b></div>`+(tv.o?`<div class="tpob">${tv.o.map(x=>`<button data-tpo="${esc(x)}" style="background:${C};color:#06121c">${esc(x)}</button>`).join('')}</div>`:`<div class="tpob"><input id="tpIn" maxlength="30" placeholder="اكتب جوابك" autocomplete="off" style="font-size:22px"><button class="ok" id="tpSend">أرسل</button></div>`)}
+ return head+`<p class="note" style="text-align:center">جاوب بدون ما تشوف جواب أحد · ⏱ ${esc(String(tv.left))}</p><div class="pq" style="text-align:center"><b style="font-size:28px">${esc(tv.q)}</b></div>`+(`<div class="tpob"><input id="tpIn" maxlength="30" placeholder="اكتب جوابك" autocomplete="off" style="font-size:22px"><button class="ok" id="tpSend">أرسل</button></div>`)}
 function hiddenPlayer(tv){const t=P.t,C=`var(--${t?'b':'a'})`,lk=tv.lock&&tv.lock[t];
  const head=`<p class="came">${esc(tv.cat||'')} · ${esc(String(tv.nw))} كلمات</p>`;
  if(tv.ph==='res')return head+'<div class="cabig">خلص اللغز، شوف الشاشة</div>';
@@ -1194,7 +1194,7 @@ function mirrorView(tv){const m=tv.mv,T=tv.teams||[];if(!m)return '';const C=i=>
   else body=`<div class="mvbids">${[0,1].map(i=>`<div style="--tc:${C(i)}" class="${m.hold===i?'on':''}"><small>${esc(m.bd[i]||'')} يزاود</small><b>${tb[i]||'؟'}</b></div>`).join('')}</div>`;
   return `<div class="mv">${m.q?`<div class="caword"><small>السؤال</small><b style="font-size:26px">كم ${esc(m.q)} تقدر تعدد؟</b></div>`:'<p class="came">السؤال مخفي 🤫</p>'}${body}</div>`}
  return ''}
-function caGiver(tv){const T=tv.teams||[];if(P.t<0||!T[P.t]||!(T[P.t].m||[]).includes(P.name))return `<h3 class="cah">اختار اسمك</h3>${T.map((t,ti)=>`<p class="catn" style="color:var(--${ti?'b':'a'})">${esc(t.n)}</p><div class="canames">${(t.m||[]).map((m,i)=>`<button data-pme="${ti}:${i}" style="background:var(--${ti?'b':'a'})">${esc(m)}</button>`).join('')}</div>`).join('')}`;
+function caGiver(tv){const T=tv.teams||[];if(P.t<0||!T[P.t]||!(T[P.t].m||[]).includes(P.name))return `<div class="row" style="justify-content:center"><button class="ghost sm" id="caSwap">→ رجوع</button></div><h3 class="cah">اختار اسمك</h3>${T.map((t,ti)=>`<p class="catn" style="color:var(--${ti?'b':'a'})">${esc(t.n)}</p><div class="canames">${(t.m||[]).map((m,i)=>`<button data-pme="${ti}:${i}" style="background:var(--${ti?'b':'a'})">${esc(m)}</button>`).join('')}</div>`).join('')}`;
  const t=P.t,ph=tv.ph,isG=tv.gv&&tv.gv[t]===P.name,my=tv.turn===t,tc=`var(--${t?'b':'a'})`;
  const mine=(tv.clues||[]).filter(c=>c[0]===t).map(c=>`<span>${esc(c[1])}</span>`).join('');
  const head=`<p class="came">أنت <b style="color:${tc}">${esc(P.name)}</b> · ${esc(T[t].n)} <button class="ghost sm" id="pchange">مو أنا</button></p>`;
@@ -1614,7 +1614,7 @@ document.addEventListener('click',e=>{
  if(d.carole){CA.role=d.carole==='judge'?'judge':'giver';try{localStorage.setItem('sw-carole',CA.role)}catch(e){}if(J.room)J.room.presence({role:CA.role==='judge'?'judge':'player'}).catch(()=>{});caRender();return}
  if(id==='caSwap'){CA.role='';caRender();return}
  if(id==='caQR'){caModal();return}
- if(id==='pchange'){P.t=-1;P.name='';playerRender();caRender();return}
+ if(id==='pchange'){P.t=-1;P.name='';try{localStorage.removeItem('sw-me')}catch(e){}playerRender();caRender();return}
  if(d.tpo!=null&&J.room&&J.tv){J.room.emit('bid',{act:'tp',t:P.t,n:P.name,a:d.tpo,r:J.tv.rs}).catch(()=>{});tone(880,.06);return}
  if(id==='tpSend'&&J.room&&J.tv){const v=(document.getElementById('tpIn')?.value||'').trim();if(!v)return;J.room.emit('bid',{act:'tp',t:P.t,n:P.name,a:v,r:J.tv.rs}).catch(()=>{});tone(880,.06);return}
  if(id==='tpShow'){tpCount();return}
