@@ -156,6 +156,8 @@ body.cdapp header{display:none}
 .cdcol{display:flex;flex-direction:column;align-items:center;gap:6px}.cdcol b{color:var(--tc);font-size:22px}.cdcol span{border:3px solid var(--tc);padding:0 16px;font-size:clamp(20px,2.4vw,30px);font-weight:900;background:#0d1226}.cdcol small{opacity:.7;font-size:16px}
 .cdtrack{display:flex;align-items:center;gap:14px;width:min(800px,100%);margin-top:8px}.cdtrack span{font-weight:900;font-size:18px}.cdline{flex:1;position:relative;height:22px;border-bottom:3px dashed #4a5590}.cdline i{position:absolute;top:0;width:56px;height:22px}
 .cdfoot{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:6px;flex-wrap:wrap;gap:10px}.cdw{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2.8vw,36px);font-weight:900;color:#c9c3ee}.cdw b{font-family:var(--px)}.cdbox{display:flex;gap:4px}.cdbox i{width:18px;height:18px;border:3px solid #4a5590}.cdbox i.d{background:#4a5590}.cdbox i.c{border-color:#e3c76a}
+.tug{display:flex;align-items:center;gap:14px;width:100%;margin-top:4px}.tug span{font-size:clamp(18px,2.4vw,30px);font-weight:900;white-space:nowrap}.tug b{font-family:var(--px)}
+.tugbar{flex:1;display:flex;gap:3px;padding:4px;border:4px solid #fff;background:#0d1226;box-shadow:5px 5px 0 #0007;height:clamp(28px,4vh,40px)}.tugbar i{flex:1;transition:background .25s steps(2)}.tugbar i.a{background:#6b9bd8;box-shadow:inset 0 -5px 0 #3f6fb0}.tugbar i.b{background:#d97a7a;box-shadow:inset 0 -5px 0 #a5585c}
 .cdsc{display:flex;gap:24px;font-size:clamp(20px,2.6vw,32px);font-weight:900}.cdsc b{font-family:var(--px)}
 .cdword{font-size:clamp(40px,6vw,72px);font-weight:900;color:#e3c76a}
 .cdclues{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.cdclues span{border:3px solid;padding:2px 12px;font-weight:800;font-size:20px}
@@ -623,7 +625,7 @@ cdPlay(){const w=S.w,T=S.teams,t=w.turn,g=w.ph==='guess',last=w.clues[w.clues.le
   :`<p class="cdlab">يلمّح</p><div class="cdtop"><b class="cdname" style="color:${col(t)}">${esc(w.giver[t])}</b><div class="tbox${w.pend||!w.run?' paused':''}" id="cdt">${mmss(Math.ceil(w.left/1000))}</div></div><p class="cdhint">${w.pend?'وصل التلميح! الحكم يراجعه، والوقت واقف':!w.run?'⏸ الوقت واقف لين يضغط الحكم «ابدأ الوقت»':`يكتب تلميحه بالجوال، و<b style="color:${col(t)}">${esc(w.guesser[t])}</b> يخمّن`}</p>`;
  const cols=[0,1].map(k=>`<div class="cdcol" style="--tc:${col(k)}"><b>${esc(T[k].name)}</b>${w.clues.filter(c=>c.t===k).map(c=>`<span>${esc(c.txt)}</span>`).join('')||'<small>ما لمّحوا للحين</small>'}</div>`).join('');
  const track=`<div class="cdtrack"><span style="color:${col(0)}">${esc(w.giver[0])}</span><div class="cdline"><i style="${t===0?'right':'left'}:0;background:${col(t)}"></i></div><span style="color:${col(1)}">${esc(w.giver[1])}</span></div>`;
- const foot=`<div class="cdfoot"><div class="cdw"><span>الكلمة</span><b>${w.n}</b><span class="cdbox">${Array.from({length:Math.max(CD_WORDS,w.n)},(_,i)=>`<i class="${i<w.n-1?'d':i===w.n-1?'c':''}"></i>`).join('')}</span></div><div class="cdsc">${[0,1].map(k=>`<span style="color:${col(k)}">${esc(T[k].name)} <b>${w.wins[k]}</b></span>`).join('')}</div></div>`;
+ const foot=`<div class="cdfoot"><div class="cdw"><span>الكلمة</span><b>${w.n}</b><span class="cdbox">${Array.from({length:Math.max(CD_WORDS,w.n)},(_,i)=>`<i class="${i<w.n-1?'d':i===w.n-1?'c':''}"></i>`).join('')}</span></div></div>${tugBar(w)}`;
  const bar=g?`<div class="jbar"><button class="ok" id="cdOk">صح</button>${peekBtn(WORDS[w.wi],'الشفرة (مطوّل)')}<button class="wrong" id="cdNo">غلط</button></div>`
   :w.pend?`<div class="jbar"><button class="ok" id="cdAcc">موافقة</button>${peekBtn('التلميح: '+w.pend.txt+' · الشفرة: '+WORDS[w.wi],'شوف التلميح (مطوّل)')}<button class="wrong" id="cdRej">رفض</button></div>`
   :`<div class="jbar cdbar">${w.run?'':'<button class="ok" id="cdStart">▶ ابدأ الوقت</button>'}<input id="cdIn" maxlength="24" placeholder="أو اكتب التلميح هنا (كلمة وحدة)" autocomplete="off"><button class="ok" id="cdAdd">اعتمد التلميح</button>${peekBtn(WORDS[w.wi],'الشفرة (مطوّل)')}<button class="ghost sm" id="cdSkip">كلمة ثانية</button></div>`;
@@ -633,7 +635,7 @@ cdRes(){const w=S.w,T=S.teams,r=w.res,lead=Math.abs(w.wins[0]-w.wins[1]),fin=cdF
  return `<div class="panel narrow" style="text-align:center"><p class="note">الشفرة كانت</p><div class="cdword">${esc(WORDS[w.wi])}</div>
  <h2 style="color:${r<0?'var(--b)':col(r)}">${r<0?'ما أحد جابها!':`${esc(w.guesser[r])} جابها! الكلمة لفريق ${esc(T[r].name)}`}</h2>
  <div class="cdclues">${w.clues.map(c=>`<span style="border-color:${col(c.t)}">${esc(c.txt)}</span>`).join('')}</div>
- <p class="tot">${[0,1].map(k=>`<span class="pill" style="border-color:${col(k)}">${esc(T[k].name)}: ${w.wins[k]}</span>`).join('')}</p>
+ ${tugBar(w)}
  ${w.n>=CD_WORDS&&!lead?'<p style="font-weight:900">تعادل! كلمة زيادة تحسمها</p>':''}
  <div class="row grow"><button id="cdNext">${fin?'النتيجة':'الكلمة الجاية'}</button></div></div>`},
 bidRes(){
@@ -1160,6 +1162,9 @@ function cdRight(){const w=S.w;if(S.screen!=='cdPlay'||w.ph!=='guess'||w.lock)re
 function cdWrong(why){const w=S.w;if(S.screen!=='cdPlay'||w.lock||w.ban)return;sfx.lose();
  if(w.clues.length>=CD_MAXC&&w.ph==='guess'){w.lock=1;w.res=-1;w.step++;pop('bad',why||'غلط!','خلصت التلميحات');setTimeout(()=>{if(S.w===w){S.screen='cdRes';render()}},1500);return}
  pop('bad',why||'غلط!','الدور على '+S.teams[1-w.turn].name);w.turn=1-w.turn;w.ph='clue';w.run=0;w.left=CD_T;w.pend=null;w.rej='';w.step++;render()}
+function tugBar(w){const T=S.teams,done=S.screen==='cdRes'?w.n:Math.max(0,w.n-1),rem=Math.max(0,CD_WORDS-done),d=w.wins[0]-w.wins[1];
+ let p=50;if(d)p=50+Math.sign(d)*Math.max(5,45*Math.abs(d)/(Math.abs(d)+rem));const n=20,b=Math.round(p/100*n);
+ return `<div class="tug"><span style="color:${col(0)}">${esc(T[0].name)} <b>${w.wins[0]}</b></span><div class="tugbar" role="img" aria-label="${Math.round(p)}%">${Array.from({length:n},(_,i)=>`<i class="${i<b?'a':'b'}"></i>`).join('')}</div><span style="color:${col(1)}"><b>${w.wins[1]}</b> ${esc(T[1].name)}</span></div>`}
 function cdFin(w){const rem=Math.max(0,CD_WORDS-w.n),lead=Math.abs(w.wins[0]-w.wins[1]);return lead>rem||(w.n>=CD_WORDS&&lead>0)}
 function cdNext(){const w=S.w;if(cdFin(w)){awardPoint(w.wins[0]>w.wins[1]?0:1);return}cdWord()}
 function bdNext(){const b=S.b;if(b.wins[b.lastWin]>=2){awardPoint(b.lastWin);return}bdRound()}
