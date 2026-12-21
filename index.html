@@ -615,7 +615,7 @@ bidAns(){
  <div class="cntmid"><p>${esc(b.ans[t])} يعدّ</p><div class="cntnum"><b id="bdk">${b.k}</b><span>/${b.bid}</span></div><p class="note">خويه ${esc(b.bidder[t])} زاود عليه</p></div>
  <div class="tbox${b.left<=10000?' low':''}" id="bdt">${mmss(Math.ceil(b.left/1000))}</div></div></div>
  <div class="jbar four"><button class="ok" id="bdOk">صح +1</button><button class="ghost sm" id="bdMinus">↶ -1</button><button class="ghost sm" id="bdPeek">قائمة الأجوبة للحكم</button><button class="wrong" id="bdFail">ما قدر</button></div>`},
-cdApp(){hb.innerHTML='';return `<div class="ca"><div class="cahead">${gicon(3)}<div><b>الشفرة</b><small>موقع التلميح والحكم</small></div><span class="cadot${J.room&&J.tv?' on':''}" id="cadot" title="الاتصال بالشاشة"></span></div>
+cdApp(){hb.innerHTML='';return `<div class="ca"><div class="cahead">${gicon(3)}<div><b>الشفرة</b><small>موقع التلميح والحكم</small></div><span class="cadot${J.room&&J.tv?' on':''}" id="cadot" title="الاتصال بالشاشة"></span><button class="ghost sm" id="tocover">→ رجوع</button></div>
  <div id="jdiag">${J.room?'':diagHTML()}</div><div id="jtvs">${lobbyHTML()}</div>
  ${J.room?'':`<div class="cacode"><input id="jcode" inputmode="numeric" maxlength="4" placeholder="كود الشاشة" value="${esc(J.code||'')}"><button id="jgo">اتصل</button></div>`}<p class="err" id="jerr">${esc(J.err||'')}</p>
  <div id="caview">${caView()}</div></div>`},
