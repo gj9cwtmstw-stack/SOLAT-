@@ -93,7 +93,7 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:0;b
 .flash{animation:fl .4s steps(3)}
 @keyframes okf{0%{box-shadow:0 0 0 6px var(--g)}100%{box-shadow:0 0 0 0 transparent}}
 .jbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 20px));z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px;background:rgba(23,36,59,.94);border:3px solid #fff;box-shadow:0 6px 24px rgba(0,0,0,.45)}.jbar .peek{min-height:44px!important;font-size:15px!important;box-shadow:none!important;max-width:12em;white-space:normal;line-height:1.3}.jbar button{min-height:clamp(56px,9vh,84px);font-size:clamp(22px,3vw,34px);box-shadow:4px 4px 0 #000}body:has(.jbar) #app{padding-bottom:130px}
-.pq{font-size:22px;font-weight:800;line-height:1.4;color:#1b2338;background:#eef1f5;border:3px solid #fff;box-shadow:4px 4px 0 #0006;padding:10px 14px;margin:10px 0}.pq b{font-size:30px;font-weight:900}.bdask{margin:8px 0 0;font-size:clamp(22px,3vw,34px)}.bdpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.bdpick button{min-height:48px;padding:4px 16px;font-size:20px;background:transparent;color:#fff;border:3px solid var(--tc);box-shadow:none}.bdpick button.sel{background:var(--tc);color:#1b2338;box-shadow:3px 3px 0 #000}.bdroles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.bdroles>div{border:3px solid;padding:10px;background:var(--dk)}.bdroles p{margin:6px 0;font-size:20px;font-weight:800}
+.prole{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}.prole button{min-height:64px;font-size:22px;background:transparent;color:#fff;border:3px solid var(--tc);box-shadow:none}.prole button.sel{background:var(--tc);color:#1b2338;box-shadow:3px 3px 0 #000}.pq{font-size:22px;font-weight:800;line-height:1.4;color:#1b2338;background:#eef1f5;border:3px solid #fff;box-shadow:4px 4px 0 #0006;padding:10px 14px;margin:10px 0}.pq b{font-size:30px;font-weight:900}.bdlist{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.bdlist>div{display:grid;gap:6px;justify-items:center}.bdlist b{color:var(--tc);font-size:clamp(20px,2.4vw,28px)}.bdlist p{margin:0;font-size:clamp(24px,3vw,38px);font-weight:900}.bdlist p span{color:var(--tc)}.bdask{margin:8px 0 0;font-size:clamp(22px,3vw,34px)}.bdpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.bdpick button{min-height:48px;padding:4px 16px;font-size:20px;background:transparent;color:#fff;border:3px solid var(--tc);box-shadow:none}.bdpick button.sel{background:var(--tc);color:#1b2338;box-shadow:3px 3px 0 #000}.bdroles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.bdroles>div{border:3px solid;padding:10px;background:var(--dk)}.bdroles p{margin:6px 0;font-size:20px;font-weight:800}
 .bdarena{display:grid;grid-template-columns:1fr minmax(0,1.4fr) 1fr;gap:14px;align-items:stretch}.bdside{border:4px solid var(--tc);background:var(--dk);padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:center;opacity:.85}.bdside.hold{opacity:1;box-shadow:0 0 0 4px var(--tc),8px 8px 0 #000}.bdside b{font-size:clamp(22px,2.6vw,32px);color:var(--tc)}.bdside p{margin:0;font-weight:800}.bdbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdbtns button{font-family:var(--px);font-size:clamp(16px,2vw,24px);padding:6px;min-height:clamp(56px,9vh,80px);color:#1b2338}
 .bdmid{border:4px solid #fff;background:var(--card);padding:16px;display:grid;align-content:center}.bdmid p{margin:0;font-size:clamp(18px,2vw,24px);font-weight:800}.bdnum{font-family:var(--px);font-size:clamp(70px,13vw,170px);line-height:1.3;animation:bdpop .25s}@keyframes bdpop{from{transform:scale(1.25)}}
 .bdcount{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:8px 0}.bdcount b{font-family:var(--px);font-size:clamp(60px,10vw,120px);color:var(--g);line-height:1.3}.bdcount span{font-size:clamp(24px,3vw,36px);font-weight:900}
@@ -159,7 +159,7 @@ body.cdapp header{display:none}
 .cachips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cachips span{border:3px solid var(--tc,#fff);padding:2px 14px;font-weight:900;font-size:22px;background:#0d1226}
 .cdi{display:grid;justify-items:center;gap:12px;padding:30px 0}.cdtitle{display:flex;align-items:center;gap:14px}.cdtitle b{font-size:clamp(48px,8vw,96px);color:#e3c76a;text-shadow:5px 5px 0 #000;line-height:1.2}.cdtitle .gic{width:72px;height:72px}
 .cdsub{border:3px solid #e3c76a;padding:4px 14px;font-weight:900;color:#e3c76a;margin:0;font-size:20px}
-.cdp{display:grid;justify-items:center;gap:6px;text-align:center;padding-bottom:104px}
+.cdp{display:grid;justify-items:center;gap:6px;text-align:center;padding-bottom:20px}
 .cdban{background:#e3c76a;color:#1b2338;font-size:clamp(32px,5vw,56px);font-weight:900;padding:10px 60px;margin:24px auto;animation:bdpop .5s}
 .cdlab{margin:0 0 6px;font-weight:800;font-size:18px;color:#c9c3ee}
 .cdtop{display:flex;align-items:center;justify-content:center;gap:22px}
@@ -598,7 +598,7 @@ ${S.more?`<div class="narrow" id="moreBox">${judgePanel()}
 <li>عندك 3 هبدات (أجوبة غلط)، إذا خلصت راحت عليك وما تاخذ شي.</li>
 <li>كل فريق له 3 أدوار بالتناوب، واللاعبين بالدور. الفريق اللي يجمع نقاط أكثر ياخذ النقطة، وإذا تعادلوا يلعبون دور زيادة.</li></ol></details>
 <details class="panel"><summary><b>طريقة لعب زاود عني</b></summary><ol>
-<li>قبل كل جولة تختار من الشاشة مين يزاود من كل فريق، واللي يعدد يكون خويه.</li>
+<li>كل لاعب يمسح الباركود ويختار اسمه، وبعدها يختار من جواله «أنا بزاود» أو «أنا بعدد»، واسمه يطلع على الشاشة.</li>
 <li>المزاودين يمسحون الباركود، ويشوفون السؤال لحالهم في جوالاتهم، ويزاودون منها: +1 أو +2 أو +5.</li>
 <li>إذا واحد ما يبي يزاود يضغط «روح انت!». وقتها السؤال يطلع للكل، واللي عليه المزايدة يعدد بالعدد اللي زاد عليه خويه.</li>
 <li>الحكم يضغط «صح +1» لكل جواب صح. عنده 30 ثانية: إذا كمّل العدد الجولة لفريقه، وإذا ما كمّل الجولة للفريق الثاني. اللي ياخذ جولتين ياخذ النقطة.</li></ol></details>
@@ -633,9 +633,7 @@ bidBrief(){
  const b=S.b,T=S.teams;hb.innerHTML='';
  return `<div class="score"><span class="pill">${esc(GAMES[2].name)}</span><span class="pill">الجولة ${b.round}</span>${qpill()}<span class="pill">${esc(T[0].name)} <span style="color:var(--a)">${pdots(2,b.wins[0])}</span> &nbsp; <span style="color:var(--b)">${pdots(2,b.wins[1])}</span> ${esc(T[1].name)}</span>${jchip()}</div>
  <div class="panel narrow" style="text-align:center"><h2 style="font-size:clamp(30px,5vw,52px)">الجولة ${b.round}</h2>
- <h3 class="bdask">مين بيزاود لخويه؟</h3>
- <div class="bdroles">${[0,1].map(t=>`<div style="border-color:${col(t)}"><b style="color:${col(t)}">${esc(T[t].name)}</b><div class="bdpick">${T[t].members.map((m,i)=>`<button data-bsel="${t}:${i}" class="${b.bidder[t]===m?'sel':''}" style="--tc:${col(t)}">${esc(m)}</button>`).join('')}</div><p>يعدد: <span class="c" style="background:${col(t)}">${esc(b.ans[t])}</span></p></div>`).join('')}</div>
- <p style="font-size:clamp(16px,2vw,22px);font-weight:800;margin:6px 0">المزاودين يشوفون السؤال ويزاودون من جوالاتهم. ${esc(b.ans[0])} و${esc(b.ans[1])}: لا تشوفون جوالات المزاودين!</p>
+ <div class="bdlist">${[0,1].map(t=>`<div style="--tc:${col(t)}"><b>${esc(T[t].name)}</b><p><span>${esc(b.bidder[t])}</span> يزاود</p><p><span>${esc(b.ans[t])}</span> يعدد</p></div>`).join('')}</div>
  <div class="row grow"><button id="bdGo">يلا المزايدة</button><button class="ghost" id="bdNewQ">غيّر السؤال</button></div></div>`},
 bid(){
  const b=S.b,T=S.teams;hb.innerHTML='';const turn=b.holder<0?b.first:1-b.holder;
@@ -673,7 +671,7 @@ cdPlay(){const w=S.w,T=S.teams,t=w.turn,g=w.ph==='guess',last=w.clues[w.clues.le
   :w.pend?`<div class="jbar"><button class="ok" id="cdAcc">موافقة</button>${peekBtn('التلميح: '+w.pend.txt+' · الشفرة: '+WORDS[w.wi],'شوف التلميح (مطوّل)')}<button class="wrong" id="cdRej">رفض</button></div>`
   :`<div class="jbar cdbar"><input id="cdIn" maxlength="24" placeholder="أو اكتب التلميح هنا (كلمة وحدة)" autocomplete="off"><button class="ok" id="cdAdd">اعتمد التلميح</button>${peekBtn(WORDS[w.wi],'الشفرة (مطوّل)')}<button class="ghost sm" id="cdSkip">كلمة ثانية</button></div>`;
  return `<div class="score"><span class="pill">${esc(GAMES[3].name)}</span>${qpill()}${jchip()}</div>
- <div class="bdstage cdp">${foot}${top}<div class="cdcols">${cols}</div>${track}</div>${bar}`},
+ <div class="bdstage cdp">${foot}${top}<div class="cdcols">${cols}</div>${track}</div>`},
 cdRes(){const w=S.w,T=S.teams,r=w.res,lead=Math.abs(w.wins[0]-w.wins[1]),fin=cdFin(w);hb.innerHTML='';
  return `<div class="panel narrow" style="text-align:center"><p class="note">الشفرة كانت</p><div class="cdword">${esc(WORDS[w.wi])}</div>
  <h2 style="color:${r<0?'var(--b)':col(r)}">${r<0?'ما أحد جابها!':`${esc(w.guesser[r])} جابها! الكلمة لفريق ${esc(T[r].name)}`}</h2>
@@ -976,6 +974,7 @@ async function syncJudge(){
  try{if(!TV||TVcode!==S.code){if(TV)TV.leave().catch(()=>{});TVcode=S.code;TV=await ROOM.join('sw-'+S.code);TV.on('judge',m=>onJudge(m.data));TV.on('bid',m=>onBid(m.data))}
   TV.presence(judgeState()).catch(()=>{})}catch(e){}}
 function onBid(d){if(!d||typeof d!=='object')return;if(d.act==='clue'){cdClueIn(d);return}if(!S.b)return;const b=S.b;if(d.r!==b.step)return;const t=+d.t?1:0;
+ if(d.act==='role'&&S.screen==='bidBrief'){bdRole(t,String(d.name||''),d.role==='bid'?'bid':'cnt');return}
  if(d.act==='raise'&&S.screen==='bid'){const n=[1,2,5].includes(+d.n)?+d.n:1;bdRaise(t,n)}
  else if(d.act==='call'&&S.screen==='bid'&&b.holder>=0&&b.holder!==t)bdCall();
  else if(d.act==='cnt'&&S.screen==='bidAns'){if(d.n<0)bdMinus();else bdOk()}}
@@ -1012,6 +1011,7 @@ function playerView(){if(!J.room)return '';const tv=J.tv;if(!tv)return '<p class
  if(tv.game==='code')return me+codePlayer(tv,T);
  if(tv.game!=='bid')return me+'<p class="big" style="font-size:24px">انتظر لعبة «زاود عني» أو «الشفرة»…</p>';
  const t=P.t,ph=tv.ph,isB=tv.bd&&tv.bd[t]===P.name,isA=tv.an&&tv.an[t]===P.name&&!isB,hold=tv.hold;
+ if(ph==='bidBrief'){const C=`var(--${t?'b':'a'})`;return me+`<h3 class="cah">وش دورك هالجولة؟</h3><div class="prole"><button data-prole="bid" class="${isB?'sel':''}" style="--tc:${C}">أنا بزاود</button><button data-prole="cnt" class="${isA?'sel':''}" style="--tc:${C}">أنا بعدد</button></div>${isB?`<div class="pq">كم تقدر تعدد:<br><b>${esc(tv.q||'')}</b></div><p class="note">انتظر المزايدة تبدأ…</p>`:isA?'<p class="big" style="font-size:24px">لا تشوف جوال خويك! 😄</p>':'<p class="note">اختار دورك، ويطلع اسمك على الشاشة.</p>'}`}
  const bidLine=`<div class="bdnum" style="font-size:72px;color:${hold<0?'#fff':'var(--'+(hold?'b':'a')+')'}">${esc(String(tv.bid||0))}</div><p class="note">${hold<0?'ما أحد زاود للحين':'المزايدة عند '+esc(T[hold]?.n||'')}</p>`;
  if(ph==='bidGo')return me+'<div class="big" style="font-size:30px">استعد! 3، 2، 1…</div><p>شوف الشاشة الكبيرة</p>';
  if(isA&&ph!=='bidRes'&&ph!=='bidAns')return me+'<div class="big" style="font-size:26px">أنت اللي بتعدد هالجولة!</div><p>لا تشوف السؤال. خويك يزاود عنك 😄</p>'+bidLine;
@@ -1207,6 +1207,7 @@ function bdRound(){const b=S.b;b.round++;b.ans=[];b.bidder=[];
  [0,1].forEach(t=>{const m=S.teams[t].members;b.ans[t]=peek(t);S.rot[t]++;b.bidder[t]=m.length>1?peek(t):b.ans[t]});
  let free=BQ.map((_,i)=>i).filter(i=>!b.used.includes(i));if(!free.length){b.used.length=0;free=BQ.map((_,i)=>i)}b.q=free[Math.floor(Math.random()*free.length)];b.used.push(b.q);S.bqUsed=b.used;
  b.bid=0;b.holder=-1;b.hist=[];b.tb=[0,0];b.gs=0;b.first=(S.gamesPlayed+b.round+1)%2;b.k=0;b.ok=0;b.lock=0;b.step++;S.screen='bidBrief';render()}
+function bdRole(t,name,role){const b=S.b,M=S.teams[t]?.members;if(!M||!M.includes(name)||S.screen!=='bidBrief')return;const other=()=>M.find(m=>m!==name)??name;if(role==='bid'){b.bidder[t]=name;if(M.length>1&&b.ans[t]===name)b.ans[t]=other()}else{b.ans[t]=name;if(M.length>1&&b.bidder[t]===name)b.bidder[t]=other()}tone(620,.05);render()}
 function bdSel(v){const [t,i]=String(v).split(':').map(Number),b=S.b,M=S.teams[t]?.members;if(!M||M[i]==null)return;b.bidder[t]=M[i];if(M.length>1&&b.ans[t]===M[i])b.ans[t]=M[(i+1)%M.length];tone(620,.05);render()}
 function bdRaise(t,n){const b=S.b;if(S.screen!=='bid'||b.holder===t)return;if(b.holder<0&&t!==b.first)return;b.hist.push([b.bid,b.holder,b.tb.slice()]);b.bid+=n;b.holder=t;b.tb[t]=b.bid;sfx.raise(b.bid);render()}
 function bdCall(){const b=S.b;if(b.holder<0||S.screen!=='bid')return;bdList(b);b.tot=30000;b.left=b.tot;b.k=0;b.lock=0;b.gs=0;S.screen='bidGo';sfx.call();render();
@@ -1408,6 +1409,7 @@ document.addEventListener('click',e=>{
  if(id==='caSwap'){CA.role='';caRender();return}
  if(id==='caQR'){caModal();return}
  if(id==='pchange'){P.t=-1;P.name='';playerRender();caRender();return}
+ if(d.prole&&J.room&&J.tv){J.room.emit('bid',{act:'role',t:P.t,name:P.name,role:d.prole,r:J.tv.rs}).catch(()=>{});tone(620,.06);return}
  if(d.pbid&&J.room&&J.tv){J.room.emit('bid',{act:'raise',t:P.t,n:+d.pbid,r:J.tv.rs}).catch(e=>{const pe=document.getElementById('perr');if(pe)pe.textContent=e&&e.code==='not_permitted'?'حسابك ما عنده صلاحية يرسل. لازم صاحب الموقع يضيفك بصلاحية Contributor.':'ما وصلت، جرّب مرة ثانية'});tone(620,.06);return}
  if(id==='pcall'&&J.room&&J.tv){J.room.emit('bid',{act:'call',t:P.t,r:J.tv.rs}).catch(()=>{});tone(780,.08);return}
  if(id==='showqr'){qrModal();return}
