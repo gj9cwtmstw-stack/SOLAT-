@@ -12,9 +12,9 @@
 :root{color-scheme:dark;--bg:#1d2b45;--card:rgba(34,48,80,.72);--dk:rgba(24,34,60,.6);--y:#8b7fd1;--a:#6b9bd8;--b:#d97a7a;--g:#5fb98f;--bad:#d97a7a;--px:'Press Start 2P',monospace;--k:Cairo,Tahoma,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background-color:var(--bg);background-attachment:fixed;background-image:linear-gradient(#ffffff0a 2px,transparent 2px),linear-gradient(90deg,#ffffff0a 2px,transparent 2px),linear-gradient(160deg,#17243b 0%,#1f3a5a 35%,#2a3160 65%,#3a2f55 100%);background-size:24px 24px,24px 24px,100% 100%;color:#fff;font:600 18px/1.6 var(--k);overflow-x:clip}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc(50% - 700px));border-bottom:4px solid #fff;flex-wrap:wrap}
-header nav,#hb{display:flex;gap:10px;flex-wrap:wrap}
-header button{min-height:44px;padding:4px 14px;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px max(14px,calc(50% - 700px));border-bottom:3px solid #fff;flex-wrap:wrap}header h1{font-size:24px;margin:0}
+header nav,#hb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header button{min-height:32px!important;padding:2px 10px!important;font-size:13px!important;box-shadow:2px 2px 0 #000!important;border-width:2px!important}
 h1,h2,h3{font-family:var(--k);font-weight:900;line-height:1.25;margin:0}
 h1{font-size:30px;text-shadow:3px 3px 0 var(--b),-3px -3px 0 var(--a)}
 h1 span{color:var(--y)}
@@ -268,6 +268,22 @@ body.thumb .cover{grid-template-columns:100vw}
 .winann h2{animation:wa 1s cubic-bezier(.2,1.6,.4,1) both;font-size:clamp(48px,9vw,110px)}.winann p:first-child{font-size:clamp(20px,3vw,32px);font-weight:900;animation:wa .6s both}
 @keyframes wa{0%{transform:scale(.2) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.winann h2,.winann p{animation:none}}
+.fitv{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:16px;height:calc(100vh - var(--hh,50px) - 34px);min-height:0}
+.fitv:not(:has(.fside)){grid-template-columns:1fr}.fitv>.fmain,.fitv>.fside{display:flex;flex-direction:column;gap:10px;min-height:0}
+.fitv>.fside{overflow:auto;padding:4px 4px 8px}.fside .panel{margin:0}.fside .qrbox{flex-direction:column;text-align:center}.fside .qrbox svg{width:130px;height:130px}
+.fitv .fhero{display:grid;gap:4px;padding:2px 0}.fitv .fhero h2{margin:0;font-size:clamp(24px,3.4vh,34px)}.fitv .fhero p{margin:0;font-size:17px}
+.fitv .mtug{margin-top:2px}.fitv .mtt b{font-size:28px}
+.fitv .ftitle{margin:4px 0 0;font-size:20px}
+.lib.big{flex:1;min-height:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));grid-auto-rows:minmax(0,1fr);gap:14px}
+.lib.big .tile{min-height:0;padding:clamp(12px,2vh,22px);justify-content:center;gap:8px;align-items:center;text-align:center}
+.lib.big .tile .tl{justify-content:center;gap:16px;align-items:center}.lib.big .tile .gic{width:clamp(70px,11vh,120px)}
+.lib.big .tile b{font-size:clamp(26px,4.4vh,46px);line-height:1.2}.lib.big .tile small{font-size:clamp(15px,2.2vh,20px);opacity:.9}
+.lib.big .tile .n{position:absolute;top:8px;inset-inline-start:12px;font-size:14px;opacity:.7}.lib.big .tile{position:relative}
+.lib.big .tile.locked .lock{width:clamp(40px,7vh,70px);height:auto;aspect-ratio:12/14;flex:none}.lib.big .tile.locked s{font-size:clamp(20px,3vh,30px)}.lib.big .tile.locked .lkt{font-size:clamp(20px,3.4vh,34px)}
+.fitv .winann{padding:6px 0}.fitv .winann h2{font-size:clamp(40px,8vh,80px);margin:0}.fitv .winann p:first-child{font-size:clamp(18px,3vh,28px)}
+body:has(.fitv) main{padding-bottom:8px}
+@media(max-width:900px),(max-height:520px){.fitv{display:block;height:auto}.fitv>.fside{overflow:visible;margin-top:12px}.lib.big{grid-auto-rows:minmax(160px,auto)}}
+
 .catm .scbox{max-width:min(1240px,96vw);width:96vw;max-height:94vh;overflow:auto;padding:16px}
 .scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;border:0!important;padding:0!important;background:none!important}
 @media(min-width:1100px){.scgrid{grid-template-columns:repeat(8,minmax(0,1fr))}}
@@ -485,7 +501,7 @@ function newPic(){
 function nextPair(){return [0,1].map(t=>{const m=S.teams[t].members;return m[S.rot[t]%m.length]})}
 function startDuel(){const g=S.g;g.pl=nextPair();S.rot=S.rot.map(r=>r+1);g.log=[];g.clocks=[TIME,TIME];g.turn=(g.duel-1+S.firstOf)%2;g.frozen=0;g.count=3000;g.paused=false;newPic();S.screen='duel';render()}
 function startGame(){if(gGate(0))return;warm();S.duelLog=null;S.g={duel:1,wins:[0,0],used:[]};S.firstOf=S.gamesPlayed%2;startDuel()}
-const libTiles=play=>Array.from({length:SLOTS},(_,i)=>{const g=GAMES[i],wn=play&&S.won?S.won[i]:null;
+const libTiles=play=>Array.from({length:play?GAMES.length:SLOTS},(_,i)=>{const g=GAMES[i],wn=play&&S.won?S.won[i]:null;
  if(g&&wn!=null&&S.teams)return `<div class="tile on locked" style="--tc:${col(wn)}" aria-label="${esc(g.name)} مقفلة، فاز فيها ${esc(S.teams[wn].name)}"><span class="n">${i+1}</span><s>${esc(g.name)}</s><svg class="lock" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b2338" d="M3 0h6v1h1v5h-2v-4h-4v4h-2v-5h1z"/><path fill="#1b2338" d="M0 6h12v8h-12z"/><path fill="#eef1f5" d="M1 7h10v6h-10z"/><path fill="#1b2338" d="M5 8h2v2h-1v2h-1z"/></svg><b class="lkt">${esc(S.teams[wn].name)}</b><small class="lk">فاز فيها</small></div>`;
  return g?`<${play?'button data-play="'+i+'"':'div'} class="tile on"><span class="tl"><span class="n">${i+1}</span>${gicon(i)}</span><b>${esc(g.name)}</b><small>${esc(g.desc)}</small></${play?'button':'div'}>`
  :`<div class="tile"><span class="n">${i+1}</span><b>قريبًا</b></div>`}).join('');
@@ -552,8 +568,8 @@ duelEnd(){
  <p class="vs">المواجهة الجاية: <b style="background:var(--a)">${esc(n[0])}</b> ضد <b style="background:var(--b)">${esc(n[1])}</b></p>
  ${answersBox()}
  <div class="row grow"><button id="nextDuel">يلا المواجهة ${ar(g.duel)}</button></div></div>`},
-pick(){hb.innerHTML='<button class="ghost sm" id="home">الفرق</button><button class="ghost sm" id="cats">فئات الصور</button>';return `<div class="narrow"><section class="hero"><h2>اختاروا اللعبة</h2><p><b style="color:#bfdbfe">${esc(S.teams[0].name)}</b> ضد <b style="color:#fecaca">${esc(S.teams[1].name)}</b></p>${matchTug()}</section>
-<div class="panel"><div class="lib">${libTiles(true)}</div><p class="err" id="err"></p></div>${judgePanel()}
+pick(){hb.innerHTML='<button class="ghost sm" id="home">الفرق</button><button class="ghost sm" id="cats">فئات الصور</button>';return `<div class="fitv"><div class="fmain"><section class="fhero"><h2>اختاروا اللعبة</h2>${matchTug()}</section>
+<div class="lib big">${libTiles(true)}</div><p class="err" id="err" style="margin:0"></p></div><div class="fside">${judgePanel()}
 <details class="panel"><summary><b>إعدادات تك تك</b></summary><label>فئات الصور</label><div class="opts">${CATS.map((c,i)=>`<button data-cat="${i}" class="${S.sel.includes(i)?'sel':''}" ${c.items.length?'':'disabled'}>${esc(c.name)}<small>${c.items.length?ar(c.items.length)+' صورة':'فاضية، أضف صور'}</small></button>`).join('')}</div>
 <p class="note">تقدر تضيف صور لأي فئة من صفحة <b>فئات الصور</b> فوق.</p>
 <label>طريقة الجواب</label><div class="opts"><button data-mode="judge" class="${S.mode==='judge'?'sel':''}">حكم<small>اللاعب يقول الجواب بصوته</small></button><button data-mode="choices" class="${S.mode==='choices'?'sel':''}">4 خيارات<small>اللاعب يضغط الجواب</small></button></div>
@@ -575,7 +591,7 @@ pick(){hb.innerHTML='<button class="ghost sm" id="home">الفرق</button><butt
 <li>المزاودين يزاودون: «خويي يعدد 5»، «لا خويي يعدد 7»... الحكم يضغط +1 أو +2 أو +5 للفريق اللي زاود.</li>
 <li>إذا الفريق الثاني ما يبي يزاود يقولون «خله يعدد!». وقتها السؤال يطلع للكل، واللي عليه المزايدة يعدد بالعدد اللي زاود فيه خويه.</li>
 <li>الحكم يضغط «صح +1» لكل جواب صح. إذا كمّل العدد قبل الوقت، الجولة لفريقه. وإذا خلص الوقت أو ما قدر، الجولة للفريق الثاني.</li>
-<li>الوقت 4 ثواني لكل جواب و10 ثواني زيادة (أقل شي 20 ثانية). اللي ياخذ جولتين ياخذ النقطة.</li></ol></details></div>`},
+<li>الوقت 4 ثواني لكل جواب و10 ثواني زيادة (أقل شي 20 ثانية). اللي ياخذ جولتين ياخذ النقطة.</li></ol></details></div></div>`},
 scratch(){
  const h=S.h,T=S.teams,t=h.team,pz=PUZ[h.pz];hb.innerHTML='<button class="ghost sm" id="home">إنهاء المباراة</button>';
  return `<div class="score"><span class="pill">اكشط واخسر</span>${qpill()}<span class="pill">الدور ${ar(h.turn+1)} من ${ar(h.order.length)}</span><span class="pill">${esc(T[0].name)} ${ar(h.score[0])} - ${ar(h.score[1])} ${esc(T[1].name)}</span>${jchip()}</div>
@@ -662,9 +678,8 @@ bidRes(){
 gameEnd(){
  const w=S.lastWin,p=S.teams;hb.innerHTML='<button class="ghost sm" id="home">إنهاء المباراة</button>';
  const gn=GAMES[S.cur]?GAMES[S.cur].name:'اللعبة';
- return `<div class="narrow"><section class="hero winann"><p>الفائز في «${esc(gn)}»</p><h2 style="color:${col(w)}">${esc(p[w].name)}</h2><p class="note">النقطة راحت لهم، واللعبة انقفلت بلونهم.</p>${matchTug()}</section>${S.roundReset?'<p class="note" style="text-align:center">خلصت كل الألعاب، فتحناها كلها من جديد للجولة الجاية.</p>':''}${answersBox()}
- <div class="panel"><h3>النتيجة (Best of ${S.bestOf})</h3><ul class="res">${p.map((x,i)=>`<li><span>${esc(x.name)}</span><span style="color:${col(i)}">${pdots(need(),x.pts)}</span></li>`).join('')}</ul>
- <h3 style="margin-top:18px">اختاروا اللعبة الجاية</h3><div class="lib">${libTiles(true)}</div></div></div>`},
+ return `<div class="fitv"><div class="fmain"><section class="fhero winann"><p>الفائز في «${esc(gn)}»</p><h2 style="color:${col(w)}">${esc(p[w].name)}</h2>${matchTug()}</section>${S.roundReset?'<p class="note" style="margin:0">خلصت كل الألعاب، فتحناها كلها من جديد للجولة الجاية.</p>':''}
+ <h3 class="ftitle">اختاروا اللعبة الجاية</h3><div class="lib big">${libTiles(true)}</div></div>${S.duelLog?`<div class="fside">${answersBox()}</div>`:''}</div>`},
 matchEnd(){
  const T=S.teams,w=T[0].pts>T[1].pts?0:1,team=T[w];hb.innerHTML='';
  let best=-1,mvp=null;team.members.forEach(m=>{const c=S.stats[w+':'+m]||0;if(c>best){best=c;mvp=m}});
@@ -1065,7 +1080,8 @@ async function judgeConnect(code){
  try{if(J.room)await J.room.leave();J.code=code;J.room=await ROOM.join('sw-'+code);J.room.presence({role:S.screen==='player'?'player':S.screen==='qpage'?'viewer':S.screen==='cdApp'?(CA.role==='judge'?'judge':'player'):'judge'}).catch(()=>{});
   J.room.onPeers(ch=>{const t=ch.peers.find(p=>!p.isMe&&p.presence&&p.presence.role==='tv');J.tv=t?t.presence:null;judgeRender();playerRender();if(S.screen==='qpage')qpRender();if(S.screen==='cdApp')caRender()});render()}
  catch(e){J.err='ما قدرت أتصل، جرب مرة ثانية.';render()}}
-function render(){cancelAnimationFrame(cvRaf);document.body.classList.toggle('cdapp',S.screen==='cdApp');const bk=document.getElementById('back');if(bk)bk.hidden=(S.screen==='cover'&&!document.fullscreenElement)||document.body.classList.contains('thumb');const rb=document.getElementById('rst');if(rb)rb.hidden=!S.teams||['cover','home','judge','player','setup','qpage'].includes(S.screen);app.innerHTML=V[S.screen]();if(S.screen==='cover')drawCover();const sl=app.querySelector('.pslot[data-src]');if(sl)sl.appendChild(imgEl(sl.dataset.src));if(S.screen==='scratch')setupScratch();syncJudge();if(S.screen==='matchEnd')party();else stopParty()}
+function setHH(){const h=document.querySelector('header');document.documentElement.style.setProperty('--hh',(h&&h.offsetParent?h.offsetHeight:0)+'px')}addEventListener('resize',setHH);
+function render(){cancelAnimationFrame(cvRaf);document.body.classList.toggle('cdapp',S.screen==='cdApp');const bk=document.getElementById('back');if(bk)bk.hidden=(S.screen==='cover'&&!document.fullscreenElement)||document.body.classList.contains('thumb');const rb=document.getElementById('rst');if(rb)rb.hidden=!S.teams||['cover','home','judge','player','setup','qpage'].includes(S.screen);app.innerHTML=V[S.screen]();setHH();if(S.screen==='cover')drawCover();const sl=app.querySelector('.pslot[data-src]');if(sl)sl.appendChild(imgEl(sl.dataset.src));if(S.screen==='scratch')setupScratch();syncJudge();if(S.screen==='matchEnd')party();else stopParty()}
 let fx=null;
 function party(){
  stopParty();const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d');
