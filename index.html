@@ -89,7 +89,7 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:0;b
 .flash{animation:fl .4s steps(3)}
 @keyframes okf{0%{box-shadow:0 0 0 6px var(--g)}100%{box-shadow:0 0 0 0 transparent}}
 .jbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 20px));z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px;background:rgba(23,36,59,.94);border:3px solid #fff;box-shadow:0 6px 24px rgba(0,0,0,.45)}.jbar .peek{min-height:44px!important;font-size:15px!important;box-shadow:none!important;max-width:12em;white-space:normal;line-height:1.3}.jbar button{min-height:clamp(56px,9vh,84px);font-size:clamp(22px,3vw,34px);box-shadow:4px 4px 0 #000}body:has(.jbar) #app{padding-bottom:130px}
-.bdroles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.bdroles>div{border:3px solid;padding:10px;background:var(--dk)}.bdroles p{margin:6px 0;font-size:20px;font-weight:800}
+.pq{font-size:22px;font-weight:800;line-height:1.4;color:#1b2338;background:#eef1f5;border:3px solid #fff;box-shadow:4px 4px 0 #0006;padding:10px 14px;margin:10px 0}.pq b{font-size:30px;font-weight:900}.bdask{margin:8px 0 0;font-size:clamp(22px,3vw,34px)}.bdpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.bdpick button{min-height:48px;padding:4px 16px;font-size:20px;background:transparent;color:#fff;border:3px solid var(--tc);box-shadow:none}.bdpick button.sel{background:var(--tc);color:#1b2338;box-shadow:3px 3px 0 #000}.bdroles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.bdroles>div{border:3px solid;padding:10px;background:var(--dk)}.bdroles p{margin:6px 0;font-size:20px;font-weight:800}
 .bdarena{display:grid;grid-template-columns:1fr minmax(0,1.4fr) 1fr;gap:14px;align-items:stretch}.bdside{border:4px solid var(--tc);background:var(--dk);padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:center;opacity:.85}.bdside.hold{opacity:1;box-shadow:0 0 0 4px var(--tc),8px 8px 0 #000}.bdside b{font-size:clamp(22px,2.6vw,32px);color:var(--tc)}.bdside p{margin:0;font-weight:800}.bdbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdbtns button{font-family:var(--px);font-size:clamp(16px,2vw,24px);padding:6px;min-height:clamp(56px,9vh,80px);color:#1b2338}
 .bdmid{border:4px solid #fff;background:var(--card);padding:16px;display:grid;align-content:center}.bdmid p{margin:0;font-size:clamp(18px,2vw,24px);font-weight:800}.bdnum{font-family:var(--px);font-size:clamp(70px,13vw,170px);line-height:1.3;animation:bdpop .25s}@keyframes bdpop{from{transform:scale(1.25)}}
 .bdcount{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:8px 0}.bdcount b{font-family:var(--px);font-size:clamp(60px,10vw,120px);color:var(--g);line-height:1.3}.bdcount span{font-size:clamp(24px,3vw,36px);font-weight:900}
@@ -106,11 +106,11 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:0;b
 .bturn{font-size:clamp(20px,2.4vw,32px);font-weight:900;margin:0}
 .jbar.bidbar{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr) auto auto;width:min(1040px,calc(100% - 20px))}.bidbar [data-bd]{font-family:var(--px);font-size:clamp(16px,2vw,26px)}.bidbar .peek{max-width:8em}@media(max-width:640px){.jbar.bidbar{grid-template-columns:repeat(3,minmax(0,1fr))}.jbar.bidbar #bdCall{grid-column:1/3}}
 .callban{display:inline-block;background:#e3c76a;color:#1b2338;border:4px solid #1b2338;outline:3px solid #e3c76a;padding:6px 20px;font-size:clamp(24px,3.4vw,44px);font-weight:900;transform:rotate(-3deg);animation:wa .5s both}
-.qrev{font-size:clamp(36px,6vw,80px)}.must{font-size:clamp(22px,3vw,38px);font-weight:900;margin:0}.must .bignum{font-family:var(--px);font-size:clamp(52px,8vw,110px);color:#9cc4d6;vertical-align:middle;margin-inline-start:12px}
+.qrev{font-size:clamp(26px,3.8vw,50px);font-weight:900;line-height:1.35;color:#1b2338;background:#eef1f5;border:4px solid #fff;box-shadow:6px 6px 0 #0006;padding:.3em .8em;display:inline-block;max-width:min(92vw,1000px);margin:14px auto;text-shadow:none}.must{font-size:clamp(22px,3vw,38px);font-weight:900;margin:0}.must .bignum{font-family:var(--px);font-size:clamp(52px,8vw,110px);color:#9cc4d6;vertical-align:middle;margin-inline-start:12px}
 .cd{font-family:var(--px);font-size:clamp(100px,17vw,220px);line-height:1.1;color:#e3c76a;animation:cdin .9s both}.cd.go{color:var(--g);text-shadow:7px 0 #d97a7a,-7px 0 #6b9bd8;animation:glitch .5s steps(5)}
 @keyframes cdin{0%{transform:scale(1.9);opacity:0}30%{transform:none;opacity:1}100%{opacity:.85}}
 @keyframes glitch{0%{transform:translate(-8px,3px)}25%{transform:translate(6px,-4px)}50%{transform:translate(-4px,5px)}75%{transform:translate(5px,0)}100%{transform:none}}
-.qsmall{font-size:clamp(28px,3.6vw,50px);font-weight:900;margin:0}
+.qsmall{font-size:clamp(22px,2.8vw,36px);font-weight:900;margin:0 auto;line-height:1.35;color:#1b2338;background:#eef1f5;border:3px solid #fff;padding:.2em .8em;display:inline-block;text-shadow:none}
 .stban{display:grid;justify-items:center;min-width:0;max-width:100%;box-sizing:border-box;text-align:center;gap:4px;border:4px solid var(--tc);background:color-mix(in srgb,var(--tc) 22%,#0d1226);padding:10px 16px;margin-bottom:10px;animation:pulse .5s steps(2) 4}.stban b{font-size:clamp(28px,4vw,48px);color:var(--tc);line-height:1.1}.stban span{font-size:clamp(16px,2vw,22px);font-weight:800;max-width:100%}.stban em{font-style:normal;font-family:var(--px);color:#e3c76a}
 .card.shut{display:grid;place-items:center;font-size:30px;opacity:.55;background:#2a3150}.sctimer.stt{border:4px solid #fff;padding:6px 14px;min-width:84px;text-align:center}.sctimer.stt.low{border-color:var(--b);color:var(--b)}
 .qpage{max-width:520px;margin:0 auto;display:grid;justify-items:center;gap:14px;padding:16px;text-align:center;border:4px solid #fff;background:linear-gradient(160deg,#1c2347,#2a2552);box-shadow:8px 8px 0 rgba(0,0,0,.4)}
@@ -619,18 +619,18 @@ bidBrief(){
  const b=S.b,T=S.teams;hb.innerHTML='';
  return `<div class="score"><span class="pill">${esc(GAMES[2].name)}</span><span class="pill">الجولة ${b.round}</span>${qpill()}<span class="pill">${esc(T[0].name)} <span style="color:var(--a)">${pdots(2,b.wins[0])}</span> &nbsp; <span style="color:var(--b)">${pdots(2,b.wins[1])}</span> ${esc(T[1].name)}</span>${jchip()}</div>
  <div class="panel narrow" style="text-align:center"><h2 style="font-size:clamp(30px,5vw,52px)">الجولة ${b.round}</h2>
- <div class="bdroles">${[0,1].map(t=>`<div style="border-color:${col(t)}"><b style="color:${col(t)}">${esc(T[t].name)}</b><p>يزاود: <span class="c" style="background:${col(t)}">${esc(b.bidder[t])}</span></p><p>يعدد: <span class="c" style="background:${col(t)}">${esc(b.ans[t])}</span></p></div>`).join('')}</div>
- <p style="font-size:clamp(18px,2.2vw,24px);font-weight:800">${esc(b.ans[0])} و${esc(b.ans[1])}: لفّوا وجيهكم! السؤال للمزاودين والحكم بس.</p>
- <div class="row grow"><button id="bdGo">يلا المزايدة</button><button class="ghost" id="bdNewQ">غيّر السؤال</button></div></div>
- <div class="jbar one">${peekBtn('كم تقدر تعدد: '+BQ[b.q]+'؟','اضغط مطوّل: السؤال للمزاودين')}</div>`},
+ <h3 class="bdask">مين بيزاود لخويه؟</h3>
+ <div class="bdroles">${[0,1].map(t=>`<div style="border-color:${col(t)}"><b style="color:${col(t)}">${esc(T[t].name)}</b><div class="bdpick">${T[t].members.map((m,i)=>`<button data-bsel="${t}:${i}" class="${b.bidder[t]===m?'sel':''}" style="--tc:${col(t)}">${esc(m)}</button>`).join('')}</div><p>يعدد: <span class="c" style="background:${col(t)}">${esc(b.ans[t])}</span></p></div>`).join('')}</div>
+ <p style="font-size:clamp(16px,2vw,22px);font-weight:800;margin:6px 0">المزاودين يشوفون السؤال ويزاودون من جوالاتهم. ${esc(b.ans[0])} و${esc(b.ans[1])}: لا تشوفون جوالات المزاودين!</p>
+ <div class="row grow"><button id="bdGo">يلا المزايدة</button><button class="ghost" id="bdNewQ">غيّر السؤال</button></div></div>`},
 bid(){
  const b=S.b,T=S.teams;hb.innerHTML='';const turn=b.holder<0?b.first:1-b.holder;
  const box=t=>`<div class="bbx${turn===t?' on':''}" style="--tc:${col(t)}"><div class="arr">${turn===t?'▼':''}</div><b>${esc(b.bidder[t])}</b><small>يزاود عن ${esc(b.ans[t])}</small><div class="bv${b.tb[t]&&b.holder===t?' bump':''}">${b.tb[t]||'؟'}</div></div>`;
  return `<div class="score"><span class="pill">${esc(GAMES[2].name)}</span><span class="pill">الجولة ${b.round}</span>${qpill()}<span class="pill">${esc(T[0].name)} <span style="color:var(--a)">${pdots(2,b.wins[0])}</span> &nbsp; <span style="color:var(--b)">${pdots(2,b.wins[1])}</span> ${esc(T[1].name)}</span>${jchip()}</div>
  <div class="bdstage"><div class="qhid"><span>السؤال مخفي</span>${'<i></i>'.repeat(6)}</div>
  <div class="bboxes">${box(0)}${box(1)}</div>
- <p class="bturn">${b.holder<0?`يبدأ المزايدة <b style="color:${col(turn)}">${esc(b.bidder[turn])}</b>`:`الدور على <b style="color:${col(turn)}">${esc(b.bidder[turn])}</b>: يزاود فوق ${b.bid} أو يقول «روح انت!»`}${b.holder<0?' <button class="ghost sm" id="bdNewQ">غيّر السؤال</button>':''}</p></div>
- <div class="jbar bidbar">${[1,2,5].map(n=>`<button data-bd="${turn}:${n}" style="background:${col(turn)};color:#1b2338">+${n}</button>`).join('')}<button class="ok" id="bdCall" ${b.holder<0?'disabled':''}>روح انت!</button><button class="ghost sm" id="bdUndo" ${b.hist.length?'':'disabled'} aria-label="تراجع">↶</button>${peekBtn('كم تقدر تعدد: '+BQ[b.q]+'؟','السؤال (مطوّل)')}</div>`},
+ <p class="bturn">${b.holder<0?`يبدأ المزايدة <b style="color:${col(turn)}">${esc(b.bidder[turn])}</b>`:`الدور على <b style="color:${col(turn)}">${esc(b.bidder[turn])}</b>: يزاود من جواله فوق ${b.bid} أو يقول «روح انت!»`}${b.holder<0?' <button class="ghost sm" id="bdNewQ">غيّر السؤال</button>':''}</p></div>
+`},
 bidGo(){
  const b=S.b,h=b.holder,c=1-h;hb.innerHTML='';
  if(!b.gs)return `<div class="bdstage"><div><span class="callban">${esc(b.bidder[c])} قال: روح انت!</span></div><h2 class="qrev">كم ${esc(BQ[b.q])} تقدر تعدد؟</h2><p class="must"><b style="color:${col(h)}">${esc(b.ans[h])}</b> لازم يعدد <span class="bignum">${b.bid}</span></p></div>`;
@@ -1004,7 +1004,7 @@ function playerView(){if(!J.room)return '';const tv=J.tv;if(!tv)return '<p class
  if(ph==='bidRes')return me+'<p class="big" style="font-size:24px">خلصت الجولة، شوف الشاشة</p>';
  if(!isB)return me+`<p class="note">هالجولة يزاود ${esc(tv.bd?.[t]||'')} من فريقك.</p>`+bidLine;
  const myTurn=ph==='bid'&&hold!==t&&(hold>=0||tv.first===t),canCall=ph==='bid'&&hold>=0&&hold!==t;
- return me+`<p class="note">أنت المزاود عن <b>${esc(tv.an?.[t]||'')}</b></p><div class="big">كم تقدر تعدد: ${esc(tv.q||'')}؟</div>${bidLine}
+ return me+`<p class="note">أنت المزاود عن <b>${esc(tv.an?.[t]||'')}</b></p><div class="pq">كم تقدر تعدد:<br><b>${esc(tv.q||'')}</b></div>${bidLine}
  ${ph==='bidBrief'?'<p class="note">انتظر الحكم يبدأ المزايدة…</p>':''}
  <div class="bdbtns" style="margin-top:10px">${[1,2,5].map(n=>`<button data-pbid="${n}" ${myTurn?'':'disabled'} style="background:var(--${t?'b':'a'})">+${n}</button>`).join('')}</div>
  ${canCall?'<div class="row grow"><button class="ok" id="pcall">روح انت!</button></div>':''}${ph==='bid'&&!myTurn&&!canCall?'<p class="note">انتظر الفريق الثاني…</p>':''}`}
@@ -1017,6 +1017,7 @@ function caView(){if(!J.room)return '';const tv=J.tv;if(!tv)return '<p class="ca
  if(tv.game==='code')return top+(CA.role==='judge'?caJudge(tv):caGiver(tv))+sw;
  if(CA.role!=='judge'){const T=tv.teams||[];if(P.t<0||!T[P.t]||!(T[P.t].m||[]).includes(P.name))return caGiver(tv)+sw}
  if(!tv.game&&!tv.mv)return top+`<p class="cawait">${tv.gi!=null&&tv.games?'اللعبة الجاية: «'+esc(tv.games[tv.gi]||'')+'»، استعدوا…':'انتظروا اللعبة الجاية على الشاشة…'}</p>`+sw;
+ if(tv.game==='bid'&&CA.role!=='judge')return top+`<div class="cabid">${playerView()}</div>`+sw;
  return top+(CA.role==='judge'&&tv.game?`<div class="cajd">${judgeList0(tv)}</div>`:'')+mirrorView(tv)+sw}
 function caScore(tv){const T=tv.teams||[];if(T.length<2)return '';return `<div class="casc">${T.map((t,i)=>`<span style="color:var(--${i?'b':'a'})">${esc(t.n)} <b>${esc(String(t.p||0))}</b></span>`).join('<i>-</i>')}${tv.games&&tv.cur>=0?`<small>${esc(tv.games[tv.cur]||'')}</small>`:''}</div>`}
 function mirrorView(tv){const m=tv.mv,T=tv.teams||[];if(!m)return '';const C=i=>`var(--${i?'b':'a'})`;
@@ -1191,8 +1192,9 @@ function bdRound(){const b=S.b;b.round++;b.ans=[];b.bidder=[];
  [0,1].forEach(t=>{const m=S.teams[t].members;b.ans[t]=peek(t);S.rot[t]++;b.bidder[t]=m.length>1?peek(t):b.ans[t]});
  let free=BQ.map((_,i)=>i).filter(i=>!b.used.includes(i));if(!free.length){b.used.length=0;free=BQ.map((_,i)=>i)}b.q=free[Math.floor(Math.random()*free.length)];b.used.push(b.q);S.bqUsed=b.used;
  b.bid=0;b.holder=-1;b.hist=[];b.tb=[0,0];b.gs=0;b.first=(S.gamesPlayed+b.round+1)%2;b.k=0;b.ok=0;b.lock=0;b.step++;S.screen='bidBrief';render()}
+function bdSel(v){const [t,i]=String(v).split(':').map(Number),b=S.b,M=S.teams[t]?.members;if(!M||M[i]==null)return;b.bidder[t]=M[i];if(M.length>1&&b.ans[t]===M[i])b.ans[t]=M[(i+1)%M.length];tone(620,.05);render()}
 function bdRaise(t,n){const b=S.b;if(S.screen!=='bid'||b.holder===t)return;if(b.holder<0&&t!==b.first)return;b.hist.push([b.bid,b.holder,b.tb.slice()]);b.bid+=n;b.holder=t;b.tb[t]=b.bid;sfx.raise(b.bid);render()}
-function bdCall(){const b=S.b;if(b.holder<0||S.screen!=='bid')return;bdList(b);b.tot=Math.max(20,b.bid*4+10)*1000;b.left=b.tot;b.k=0;b.lock=0;b.gs=0;S.screen='bidGo';sfx.call();render();
+function bdCall(){const b=S.b;if(b.holder<0||S.screen!=='bid')return;bdList(b);b.tot=30000;b.left=b.tot;b.k=0;b.lock=0;b.gs=0;S.screen='bidGo';sfx.call();render();
  const at=(ms,f)=>setTimeout(()=>{if(S.b===b&&S.screen==='bidGo')f()},ms);
  [1,2,3].forEach(n=>at(2400+(n-1)*1000,()=>{b.gs=n;sfx.beep();render()}));at(5400,()=>{b.gs=4;sfx.go();render()});at(6100,()=>{b.step++;S.screen='bidAns';render()})}
 function bdOk(){const b=S.b;if(S.screen!=='bidAns'||b.lock)return;b.k++;sfx.fill(b.k,b.bid);const e=document.getElementById('bdk');if(e){e.textContent=b.k;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}const bx=document.querySelectorAll('#bdboxes i');if(bx[b.k-1])bx[b.k-1].classList.add('on');syncJudge();if(b.k>=b.bid){b.lock=1;pop('ok','كفو!',b.ans[b.holder]+' عدّد '+b.bid);setTimeout(()=>bdEnd(1),1300)}}
@@ -1361,6 +1363,7 @@ document.addEventListener('click',e=>{
  if(id==='cdNext'){cdNext();return}
  if(id==='cdAdd'){const i=document.getElementById('cdIn'),x=cdClean(i?.value);if(!x){i?.focus();return}if(/\s/.test(x)){pop('bad','كلمة وحدة بس','بدون مسافات');return}cdAccept(x);return}
  if(id==='psend'&&J.room&&J.tv){const i=document.getElementById('pclue'),x=(i?.value||'').trim(),e=document.getElementById('pcerr');if(!x)return;if(/\s/.test(x)){if(e)e.textContent='كلمة وحدة بس، بدون مسافات';return}if(J.tv.word&&x.includes(J.tv.word)){if(e)e.textContent='لا تكتب الشفرة نفسها!';return}J.room.emit('bid',{act:'clue',t:P.t,txt:x,r:J.tv.rs}).catch(err=>{const e2=document.getElementById('pcerr');if(e2)e2.textContent=err&&err.code==='not_permitted'?'حسابك ما يقدر يرسل. يحتاج صلاحية Contributor أو افتح بحساب صاحب الموقع':'ما وصل، جرب مرة ثانية'});if(i)i.value='';tone(780,.08);return}
+ if(d.bsel!=null&&S.b&&S.screen==='bidBrief'){bdSel(d.bsel);return}
  if(id==='bdGo'){S.screen='bid';render();return}
  if(id==='bdNewQ'){bdNewQ();return}
  if(id==='qQR'){qqModal();return}
