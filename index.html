@@ -282,6 +282,16 @@ body.thumb .cover{grid-template-columns:100vw}
 .lib.big .tile.locked .lock{width:clamp(40px,7vh,70px);height:auto;aspect-ratio:12/14;flex:none}.lib.big .tile.locked s{font-size:clamp(20px,3vh,30px)}.lib.big .tile.locked .lkt{font-size:clamp(20px,3.4vh,34px)}
 .fitv .winann{padding:6px 0}.fitv .winann h2{font-size:clamp(40px,8vh,80px);margin:0}.fitv .winann p:first-child{font-size:clamp(18px,3vh,28px)}
 body:has(.fitv) main{padding-bottom:8px}
+.fit1{display:flex;flex-direction:column;gap:10px;height:min(calc(100vh - var(--hh,50px) - 30px),900px);min-height:0;max-width:1120px}.fit1>.panel{margin:0;flex:1;min-height:0;display:flex;flex-direction:column;padding:12px}
+.fit1 .lib{flex:1;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px}
+.fit1 .tile{min-height:0;overflow:hidden;padding:8px 10px;gap:2px;justify-content:flex-start}.fit1 .tile .tl{margin-bottom:auto}.fit1 .tile .gic{width:clamp(32px,6vh,60px)}.fit1 .tile b{font-size:clamp(16px,2.6vh,22px)}.fit1 .tile small{font-size:clamp(11px,1.8vh,14px);line-height:1.3}.fit1 .tile b{line-height:1.25}
+.fit1 .err{margin:0}.fit1 .err:empty{display:none}.fit1 .tile.locked .lock{width:clamp(26px,5vh,44px)}.fit1 .tile.locked .lkt{font-size:clamp(14px,2.4vh,20px)}
+.fit1 .hero.hc h2{font-size:clamp(28px,5vh,44px)}.fit1 .mtbo{margin:0;line-height:1.2}.fit1 .hero.hc{gap:2px}.fit1 .mtt b{font-size:26px}.fit1 .hero.hc p{font-size:18px}
+@media(max-width:760px),(max-height:520px){.fit1{height:auto}.fit1 .lib{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-auto-rows:minmax(130px,auto)}}
+.hero.hc{padding:4px 0;gap:4px}.hero.hc h2{margin:0}.hero.hc p{margin:0}.hero.hc .mtug{margin-top:4px}.fit1 .winann.hc h2{font-size:clamp(36px,7vh,72px)}
+.moreb{margin:auto auto 0;min-height:40px!important;padding:4px 22px!important;font-size:16px!important}
+#moreBox{display:grid;gap:12px;margin-top:14px}#moreBox .panel{margin:0}
+body:has(.fit1) main{padding-bottom:10px}
 @media(max-width:900px),(max-height:520px){.fitv{display:block;height:auto}.fitv>.fside{overflow:visible;margin-top:12px}.lib.big{grid-auto-rows:minmax(160px,auto)}}
 
 .catm .scbox{max-width:min(1240px,96vw);width:96vw;max-height:94vh;overflow:auto;padding:16px}
@@ -501,7 +511,7 @@ function newPic(){
 function nextPair(){return [0,1].map(t=>{const m=S.teams[t].members;return m[S.rot[t]%m.length]})}
 function startDuel(){const g=S.g;g.pl=nextPair();S.rot=S.rot.map(r=>r+1);g.log=[];g.clocks=[TIME,TIME];g.turn=(g.duel-1+S.firstOf)%2;g.frozen=0;g.count=3000;g.paused=false;newPic();S.screen='duel';render()}
 function startGame(){if(gGate(0))return;warm();S.duelLog=null;S.g={duel:1,wins:[0,0],used:[]};S.firstOf=S.gamesPlayed%2;startDuel()}
-const libTiles=play=>Array.from({length:play?GAMES.length:SLOTS},(_,i)=>{const g=GAMES[i],wn=play&&S.won?S.won[i]:null;
+const libTiles=play=>Array.from({length:SLOTS},(_,i)=>{const g=GAMES[i],wn=play&&S.won?S.won[i]:null;
  if(g&&wn!=null&&S.teams)return `<div class="tile on locked" style="--tc:${col(wn)}" aria-label="${esc(g.name)} مقفلة، فاز فيها ${esc(S.teams[wn].name)}"><span class="n">${i+1}</span><s>${esc(g.name)}</s><svg class="lock" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b2338" d="M3 0h6v1h1v5h-2v-4h-4v4h-2v-5h1z"/><path fill="#1b2338" d="M0 6h12v8h-12z"/><path fill="#eef1f5" d="M1 7h10v6h-10z"/><path fill="#1b2338" d="M5 8h2v2h-1v2h-1z"/></svg><b class="lkt">${esc(S.teams[wn].name)}</b><small class="lk">فاز فيها</small></div>`;
  return g?`<${play?'button data-play="'+i+'"':'div'} class="tile on"><span class="tl"><span class="n">${i+1}</span>${gicon(i)}</span><b>${esc(g.name)}</b><small>${esc(g.desc)}</small></${play?'button':'div'}>`
  :`<div class="tile"><span class="n">${i+1}</span><b>قريبًا</b></div>`}).join('');
@@ -568,12 +578,10 @@ duelEnd(){
  <p class="vs">المواجهة الجاية: <b style="background:var(--a)">${esc(n[0])}</b> ضد <b style="background:var(--b)">${esc(n[1])}</b></p>
  ${answersBox()}
  <div class="row grow"><button id="nextDuel">يلا المواجهة ${ar(g.duel)}</button></div></div>`},
-pick(){hb.innerHTML='<button class="ghost sm" id="home">الفرق</button><button class="ghost sm" id="cats">فئات الصور</button>';return `<div class="fitv"><div class="fmain"><section class="fhero"><h2>اختاروا اللعبة</h2>${matchTug()}</section>
-<div class="lib big">${libTiles(true)}</div><p class="err" id="err" style="margin:0"></p></div><div class="fside">${judgePanel()}
-<details class="panel"><summary><b>إعدادات تك تك</b></summary><label>فئات الصور</label><div class="opts">${CATS.map((c,i)=>`<button data-cat="${i}" class="${S.sel.includes(i)?'sel':''}" ${c.items.length?'':'disabled'}>${esc(c.name)}<small>${c.items.length?ar(c.items.length)+' صورة':'فاضية، أضف صور'}</small></button>`).join('')}</div>
-<p class="note">تقدر تضيف صور لأي فئة من صفحة <b>فئات الصور</b> فوق.</p>
-<label>طريقة الجواب</label><div class="opts"><button data-mode="judge" class="${S.mode==='judge'?'sel':''}">حكم<small>اللاعب يقول الجواب بصوته</small></button><button data-mode="choices" class="${S.mode==='choices'?'sel':''}">4 خيارات<small>اللاعب يضغط الجواب</small></button></div>
-</details>
+pick(){hb.innerHTML='<button class="ghost sm" id="home">الفرق</button><button class="ghost sm" id="cats">فئات الصور</button>';return `<div class="narrow fit1"><section class="hero hc"><h2>اختاروا اللعبة</h2><p><b style="color:#bfdbfe">${esc(S.teams[0].name)}</b> ضد <b style="color:#fecaca">${esc(S.teams[1].name)}</b></p>${matchTug()}</section>
+<div class="panel"><div class="lib">${libTiles(true)}</div><p class="err" id="err"></p></div>
+<button class="ghost moreb" id="moreT" aria-expanded="${S.more?'true':'false'}">${S.more?'▲ إخفاء':'▼ الحكم وشرح الألعاب'}</button></div>
+${S.more?`<div class="narrow" id="moreBox">${judgePanel()}
 <details class="panel"><summary><b>طريقة لعب تك تك</b></summary><ol>
 <li>كل مواجهة لاعب من كل فريق، والموقع يختار اللاعبين بالدور عشان الكل يشارك.</li>
 <li>لكل لاعب ساعة فيها 40 ثانية، وساعتك تنقص بس وقت دورك.</li>
@@ -586,12 +594,14 @@ pick(){hb.innerHTML='<button class="ghost sm" id="home">الفرق</button><butt
 <li>عندك 3 هبدات (أجوبة غلط)، إذا خلصت راحت عليك وما تاخذ شي.</li>
 <li>كل فريق له 3 أدوار بالتناوب، واللاعبين بالدور. الفريق اللي يجمع نقاط أكثر ياخذ النقطة، وإذا تعادلوا يلعبون دور زيادة.</li></ol></details>
 <details class="panel"><summary><b>طريقة لعب زاود عني</b></summary><ol>
-<li>كل جولة من كل فريق لاعبين: واحد يزاود (الخوي) وواحد يعدد. والأدوار تتبدل كل جولة عشان الكل يلعب.</li>
-<li>اللي بيعددون يلفّون وجيههم، والمزاودين والحكم بس يشوفون السؤال (اضغط مطوّل على زر الجواب).</li>
-<li>المزاودين يزاودون: «خويي يعدد 5»، «لا خويي يعدد 7»... الحكم يضغط +1 أو +2 أو +5 للفريق اللي زاود.</li>
-<li>إذا الفريق الثاني ما يبي يزاود يقولون «خله يعدد!». وقتها السؤال يطلع للكل، واللي عليه المزايدة يعدد بالعدد اللي زاود فيه خويه.</li>
-<li>الحكم يضغط «صح +1» لكل جواب صح. إذا كمّل العدد قبل الوقت، الجولة لفريقه. وإذا خلص الوقت أو ما قدر، الجولة للفريق الثاني.</li>
-<li>الوقت 4 ثواني لكل جواب و10 ثواني زيادة (أقل شي 20 ثانية). اللي ياخذ جولتين ياخذ النقطة.</li></ol></details></div></div>`},
+<li>قبل كل جولة تختار من الشاشة مين يزاود من كل فريق، واللي يعدد يكون خويه.</li>
+<li>المزاودين يمسحون الباركود، ويشوفون السؤال لحالهم في جوالاتهم، ويزاودون منها: +1 أو +2 أو +5.</li>
+<li>إذا واحد ما يبي يزاود يضغط «روح انت!». وقتها السؤال يطلع للكل، واللي عليه المزايدة يعدد بالعدد اللي زاد عليه خويه.</li>
+<li>الحكم يضغط «صح +1» لكل جواب صح. عنده 30 ثانية: إذا كمّل العدد الجولة لفريقه، وإذا ما كمّل الجولة للفريق الثاني. اللي ياخذ جولتين ياخذ النقطة.</li></ol></details>
+<details class="panel"><summary><b>طريقة لعب الشفرة</b></summary><ol>
+<li>كل فريق له ملمّح وحزّار. الملمّح يكتب تلميح من كلمة وحدة في جواله، والحكم يقبله أو يرفضه.</li>
+<li>إذا قبله الحكم يطلع على الشاشة، وخويه عنده 30 ثانية يحزر. إذا ما حزر ينتقل الدور للفريق الثاني، والتلميحات تتجمع.</li>
+<li>5 كلمات، والفريق اللي يحزر كلمات أكثر ياخذ النقطة.</li></ol></details></div>`:''}`},
 scratch(){
  const h=S.h,T=S.teams,t=h.team,pz=PUZ[h.pz];hb.innerHTML='<button class="ghost sm" id="home">إنهاء المباراة</button>';
  return `<div class="score"><span class="pill">اكشط واخسر</span>${qpill()}<span class="pill">الدور ${ar(h.turn+1)} من ${ar(h.order.length)}</span><span class="pill">${esc(T[0].name)} ${ar(h.score[0])} - ${ar(h.score[1])} ${esc(T[1].name)}</span>${jchip()}</div>
@@ -678,8 +688,9 @@ bidRes(){
 gameEnd(){
  const w=S.lastWin,p=S.teams;hb.innerHTML='<button class="ghost sm" id="home">إنهاء المباراة</button>';
  const gn=GAMES[S.cur]?GAMES[S.cur].name:'اللعبة';
- return `<div class="fitv"><div class="fmain"><section class="fhero winann"><p>الفائز في «${esc(gn)}»</p><h2 style="color:${col(w)}">${esc(p[w].name)}</h2>${matchTug()}</section>${S.roundReset?'<p class="note" style="margin:0">خلصت كل الألعاب، فتحناها كلها من جديد للجولة الجاية.</p>':''}
- <h3 class="ftitle">اختاروا اللعبة الجاية</h3><div class="lib big">${libTiles(true)}</div></div>${S.duelLog?`<div class="fside">${answersBox()}</div>`:''}</div>`},
+ return `<div class="narrow fit1"><section class="hero hc winann"><p>الفائز في «${esc(gn)}»</p><h2 style="color:${col(w)}">${esc(p[w].name)}</h2>${matchTug()}</section>${S.roundReset?'<p class="note" style="text-align:center;margin:0">خلصت كل الألعاب، فتحناها كلها من جديد للجولة الجاية.</p>':''}
+ <div class="panel"><h3 style="margin:0 0 10px">اختاروا اللعبة الجاية</h3><div class="lib">${libTiles(true)}</div></div>
+ ${S.duelLog?`<button class="ghost moreb" id="moreT" aria-expanded="${S.more?'true':'false'}">${S.more?'▲ إخفاء':'▼ أجوبة المواجهة الأخيرة'}</button>`:''}</div>${S.duelLog&&S.more?`<div class="narrow" id="moreBox">${answersBox()}</div>`:''}`},
 matchEnd(){
  const T=S.teams,w=T[0].pts>T[1].pts?0:1,team=T[w];hb.innerHTML='';
  let best=-1,mvp=null;team.members.forEach(m=>{const c=S.stats[w+':'+m]||0;if(c>best){best=c;mvp=m}});
@@ -1082,7 +1093,7 @@ async function judgeConnect(code){
   J.room.onPeers(ch=>{const t=ch.peers.find(p=>!p.isMe&&p.presence&&p.presence.role==='tv');J.tv=t?t.presence:null;judgeRender();playerRender();if(S.screen==='qpage')qpRender();if(S.screen==='cdApp')caRender()});render()}
  catch(e){J.err='ما قدرت أتصل، جرب مرة ثانية.';render()}}
 function setHH(){const h=document.querySelector('header');document.documentElement.style.setProperty('--hh',(h&&h.offsetParent?h.offsetHeight:0)+'px')}addEventListener('resize',setHH);
-function render(){cancelAnimationFrame(cvRaf);document.body.classList.toggle('cdapp',S.screen==='cdApp');const bk=document.getElementById('back');if(bk)bk.hidden=(S.screen==='cover'&&!document.fullscreenElement)||document.body.classList.contains('thumb');const rb=document.getElementById('rst');if(rb)rb.hidden=!S.teams||['cover','home','judge','player','setup','qpage'].includes(S.screen);app.innerHTML=V[S.screen]();setHH();if(S.screen==='cover')drawCover();const sl=app.querySelector('.pslot[data-src]');if(sl)sl.appendChild(imgEl(sl.dataset.src));if(S.screen==='scratch')setupScratch();syncJudge();if(S.screen==='matchEnd')party();else stopParty()}
+let lastScr='';function render(){cancelAnimationFrame(cvRaf);if(S.screen!==lastScr){S.more=0;lastScr=S.screen}document.body.classList.toggle('cdapp',S.screen==='cdApp');const bk=document.getElementById('back');if(bk)bk.hidden=(S.screen==='cover'&&!document.fullscreenElement)||document.body.classList.contains('thumb');const rb=document.getElementById('rst');if(rb)rb.hidden=!S.teams||['cover','home','judge','player','setup','qpage'].includes(S.screen);app.innerHTML=V[S.screen]();setHH();if(S.screen==='cover')drawCover();const sl=app.querySelector('.pslot[data-src]');if(sl)sl.appendChild(imgEl(sl.dataset.src));if(S.screen==='scratch')setupScratch();syncJudge();if(S.screen==='matchEnd')party();else stopParty()}
 let fx=null;
 function party(){
  stopParty();const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d');
@@ -1364,6 +1375,7 @@ document.addEventListener('click',e=>{
  if(id==='cdAdd'){const i=document.getElementById('cdIn'),x=cdClean(i?.value);if(!x){i?.focus();return}if(/\s/.test(x)){pop('bad','كلمة وحدة بس','بدون مسافات');return}cdAccept(x);return}
  if(id==='psend'&&J.room&&J.tv){const i=document.getElementById('pclue'),x=(i?.value||'').trim(),e=document.getElementById('pcerr');if(!x)return;if(/\s/.test(x)){if(e)e.textContent='كلمة وحدة بس، بدون مسافات';return}if(J.tv.word&&x.includes(J.tv.word)){if(e)e.textContent='لا تكتب الشفرة نفسها!';return}J.room.emit('bid',{act:'clue',t:P.t,txt:x,r:J.tv.rs}).catch(err=>{const e2=document.getElementById('pcerr');if(e2)e2.textContent=err&&err.code==='not_permitted'?'حسابك ما يقدر يرسل. يحتاج صلاحية Contributor أو افتح بحساب صاحب الموقع':'ما وصل، جرب مرة ثانية'});if(i)i.value='';tone(780,.08);return}
  if(d.bsel!=null&&S.b&&S.screen==='bidBrief'){bdSel(d.bsel);return}
+ if(id==='moreT'){S.more=!S.more;render();if(S.more)document.getElementById('moreBox')?.scrollIntoView({behavior:'smooth'});return}
  if(id==='bdGo'){S.screen='bid';render();return}
  if(id==='bdNewQ'){bdNewQ();return}
  if(id==='qQR'){qqModal();return}
