@@ -50,7 +50,7 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:0;b
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
 .err{color:var(--bad);font-weight:800;min-height:1.4em;margin:8px 0 0}
 .note{font-size:15px;opacity:.8;margin:6px 0 0}
-.score{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:800;margin:4px 0 14px;flex-wrap:wrap}
+.score{display:flex;justify-content:center;align-items:center;gap:6px;font-weight:800;margin:2px 0 8px;flex-wrap:wrap;font-size:14px}
 .pill{background:var(--dk);border:2px solid #fff;padding:2px 12px}
 .arena{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"c0 c1" "st st";gap:14px;align-items:start}
 #c0{grid-area:c0}#c1{grid-area:c1}.stage{grid-area:st}
@@ -106,11 +106,11 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:0;b
 .bturn{font-size:clamp(20px,2.4vw,32px);font-weight:900;margin:0}
 .jbar.bidbar{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr) auto auto;width:min(1040px,calc(100% - 20px))}.bidbar [data-bd]{font-family:var(--px);font-size:clamp(16px,2vw,26px)}.bidbar .peek{max-width:8em}@media(max-width:640px){.jbar.bidbar{grid-template-columns:repeat(3,minmax(0,1fr))}.jbar.bidbar #bdCall{grid-column:1/3}}
 .callban{display:inline-block;background:#e3c76a;color:#1b2338;border:4px solid #1b2338;outline:3px solid #e3c76a;padding:6px 20px;font-size:clamp(24px,3.4vw,44px);font-weight:900;transform:rotate(-3deg);animation:wa .5s both}
-.qrev{font-size:clamp(28px,4.4vw,56px)}.must{font-size:clamp(22px,3vw,38px);font-weight:900;margin:0}.must .bignum{font-family:var(--px);font-size:clamp(52px,8vw,110px);color:#9cc4d6;vertical-align:middle;margin-inline-start:12px}
+.qrev{font-size:clamp(36px,6vw,80px)}.must{font-size:clamp(22px,3vw,38px);font-weight:900;margin:0}.must .bignum{font-family:var(--px);font-size:clamp(52px,8vw,110px);color:#9cc4d6;vertical-align:middle;margin-inline-start:12px}
 .cd{font-family:var(--px);font-size:clamp(100px,17vw,220px);line-height:1.1;color:#e3c76a;animation:cdin .9s both}.cd.go{color:var(--g);text-shadow:7px 0 #d97a7a,-7px 0 #6b9bd8;animation:glitch .5s steps(5)}
 @keyframes cdin{0%{transform:scale(1.9);opacity:0}30%{transform:none;opacity:1}100%{opacity:.85}}
 @keyframes glitch{0%{transform:translate(-8px,3px)}25%{transform:translate(6px,-4px)}50%{transform:translate(-4px,5px)}75%{transform:translate(5px,0)}100%{transform:none}}
-.qsmall{font-size:clamp(18px,2.1vw,28px);font-weight:800;opacity:.9;margin:0}
+.qsmall{font-size:clamp(28px,3.6vw,50px);font-weight:900;margin:0}
 .stban{display:grid;justify-items:center;min-width:0;max-width:100%;box-sizing:border-box;text-align:center;gap:4px;border:4px solid var(--tc);background:color-mix(in srgb,var(--tc) 22%,#0d1226);padding:10px 16px;margin-bottom:10px;animation:pulse .5s steps(2) 4}.stban b{font-size:clamp(28px,4vw,48px);color:var(--tc);line-height:1.1}.stban span{font-size:clamp(16px,2vw,22px);font-weight:800;max-width:100%}.stban em{font-style:normal;font-family:var(--px);color:#e3c76a}
 .card.shut{display:grid;place-items:center;font-size:30px;opacity:.55;background:#2a3150}.sctimer.stt{border:4px solid #fff;padding:6px 14px;min-width:84px;text-align:center}.sctimer.stt.low{border-color:var(--b);color:var(--b)}
 .qpage{max-width:520px;margin:0 auto;display:grid;justify-items:center;gap:14px;padding:16px;text-align:center;border:4px solid #fff;background:linear-gradient(160deg,#1c2347,#2a2552);box-shadow:8px 8px 0 rgba(0,0,0,.4)}
@@ -144,24 +144,25 @@ body.cdapp header{display:none}
 .cachips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cachips span{border:3px solid var(--tc,#fff);padding:2px 14px;font-weight:900;font-size:22px;background:#0d1226}
 .cdi{display:grid;justify-items:center;gap:12px;padding:30px 0}.cdtitle{display:flex;align-items:center;gap:14px}.cdtitle b{font-size:clamp(48px,8vw,96px);color:#e3c76a;text-shadow:5px 5px 0 #000;line-height:1.2}.cdtitle .gic{width:72px;height:72px}
 .cdsub{border:3px solid #e3c76a;padding:4px 14px;font-weight:900;color:#e3c76a;margin:0;font-size:20px}
-.cdp{display:grid;justify-items:center;gap:6px;text-align:center;padding-bottom:84px}
+.cdp{display:grid;justify-items:center;gap:6px;text-align:center;padding-bottom:104px}
 .cdban{background:#e3c76a;color:#1b2338;font-size:clamp(32px,5vw,56px);font-weight:900;padding:10px 60px;margin:24px auto;animation:bdpop .5s}
 .cdlab{margin:0 0 6px;font-weight:800;font-size:18px;color:#c9c3ee}
 .cdtop{display:flex;align-items:center;justify-content:center;gap:22px}
-.cdname{font-size:clamp(44px,6.5vw,84px);line-height:1.15}
-.cdclue{border:4px solid var(--tc);background:color-mix(in srgb,var(--tc) 25%,#0d1226);font-size:clamp(36px,5.5vw,70px);font-weight:900;padding:2px 28px;animation:bdpop .4s}
-.cdhint{margin:0;font-size:clamp(18px,2.2vw,26px);font-weight:700}
+.cdname{font-size:clamp(34px,4.6vw,60px);line-height:1.15}
+.cdclue{border:4px solid var(--tc);background:color-mix(in srgb,var(--tc) 25%,#0d1226);font-size:clamp(40px,min(7vw,11vh),96px);line-height:1.2;font-weight:900;padding:2px 28px;animation:bdpop .4s}
+.cdhint{margin:0;font-size:clamp(16px,1.8vw,22px);font-weight:700}
+.cdlobby{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}.cdqr svg{width:min(42vh,300px);height:min(42vh,300px);background:#fff;padding:8px;display:block}.cdsteps{display:grid;gap:10px;max-width:460px;text-align:start}.cdsteps ol{margin:0;padding-inline-start:22px;font-size:20px;font-weight:700;line-height:1.7}.cdgo{font-size:28px;padding:16px}
 .tbox.paused{opacity:.45}
 .cdcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:min(900px,100%)}
-.cdcol{display:flex;flex-direction:column;align-items:center;gap:6px}.cdcol b{color:var(--tc);font-size:22px}.cdcol span{border:3px solid var(--tc);padding:0 16px;font-size:clamp(20px,2.4vw,30px);font-weight:900;background:#0d1226}.cdcol small{opacity:.7;font-size:16px}
-.cdtrack{display:flex;align-items:center;gap:14px;width:min(800px,100%);margin-top:8px}.cdtrack span{font-weight:900;font-size:18px}.cdline{flex:1;position:relative;height:22px;border-bottom:3px dashed #4a5590}.cdline i{position:absolute;top:0;width:56px;height:22px}
-.cdfoot{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:6px;flex-wrap:wrap;gap:10px}.cdw{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2.8vw,36px);font-weight:900;color:#c9c3ee}.cdw b{font-family:var(--px)}.cdbox{display:flex;gap:4px}.cdbox i{width:18px;height:18px;border:3px solid #4a5590}.cdbox i.d{background:#4a5590}.cdbox i.c{border-color:#e3c76a}
-.tug{display:flex;align-items:center;gap:14px;width:100%;margin-top:4px}.tug span{font-size:clamp(18px,2.4vw,30px);font-weight:900;white-space:nowrap}.tug b{font-family:var(--px)}
+.cdcol{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}.cdcol b{color:var(--tc);font-size:22px}.cdcol span{border:3px solid var(--tc);padding:0 16px;font-size:clamp(20px,2.4vw,30px);font-weight:900;background:#0d1226}.cdcol small{opacity:.7;font-size:16px}
+.cdtrack{display:flex;align-items:center;gap:14px;width:min(800px,100%);margin-top:2px}.cdtrack span{font-weight:900;font-size:18px}.cdline{flex:1;position:relative;height:22px;border-bottom:3px dashed #4a5590}.cdline i{position:absolute;top:0;width:56px;height:22px}
+.cdfoot{display:flex;justify-content:center;align-items:center;width:100%;margin:0;flex-wrap:wrap;gap:10px}.cdw{display:flex;align-items:center;gap:10px;font-size:clamp(16px,1.8vw,22px);font-weight:900;color:#c9c3ee}.cdw b{font-family:var(--px)}.cdbox{display:flex;gap:4px}.cdbox i{width:18px;height:18px;border:3px solid #4a5590}.cdbox i.d{background:#4a5590}.cdbox i.c{border-color:#e3c76a}
+.tug{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 8px}.tug span{font-size:clamp(18px,2.4vw,30px);font-weight:900;white-space:nowrap}.tug b{font-family:var(--px)}
 .tugbar{flex:1;display:flex;gap:3px;padding:4px;border:4px solid #fff;background:#0d1226;box-shadow:5px 5px 0 #0007;height:clamp(28px,4vh,40px)}.tugbar i{flex:1;transition:background .25s steps(2)}.tugbar i.a{background:#6b9bd8;box-shadow:inset 0 -5px 0 #3f6fb0}.tugbar i.b{background:#d97a7a;box-shadow:inset 0 -5px 0 #a5585c}
 .cdsc{display:flex;gap:24px;font-size:clamp(20px,2.6vw,32px);font-weight:900}.cdsc b{font-family:var(--px)}
 .cdword{font-size:clamp(40px,6vw,72px);font-weight:900;color:#e3c76a}
 .cdclues{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.cdclues span{border:3px solid;padding:2px 12px;font-weight:800;font-size:20px}
-.jbar.cdbar{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:auto;width:min(1040px,calc(100% - 20px))}.cdbar input{min-width:0;font-size:18px}.cdbar .peek{max-width:8em}
+.jbar.cdbar{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:auto;width:min(1040px,calc(100% - 20px))}.cdbar input{min-width:0;font-size:18px}.cdbar .peek{max-width:8em}.cdbar button{font-size:18px}.cdbar input{min-width:12em}
 @media(max-width:640px){.jbar.cdbar{grid-template-columns:1fr 1fr}.cdbar input{grid-column:1/3}}
 .cntrow{display:flex;align-items:center;justify-content:center;gap:clamp(30px,9vw,140px)}
 .meter{display:grid;justify-items:center;gap:6px}.mtop{background:#e3c76a;color:#1b2338;font-family:var(--px);font-size:16px;padding:5px 9px}
@@ -218,7 +219,7 @@ body.cdapp header{display:none}
 .lives i{width:22px;height:22px;background:var(--b);border:2px solid #fff}.lives i.x{background:transparent;opacity:.4}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{position:relative;min-height:clamp(110px,18vh,180px);border:4px solid #fff;background:var(--card);display:grid;place-items:center;padding:12px;font-size:clamp(18px,2.2vw,28px);font-weight:900;text-align:center}
+.card{position:relative;min-height:clamp(110px,18vh,180px);border:4px solid #fff;background:var(--card);display:grid;place-items:center;padding:12px;font-size:clamp(22px,3vw,40px);font-weight:900;text-align:center;line-height:1.3}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .35s}
 .card canvas.gone{opacity:0;pointer-events:none}
 .card .hn{position:absolute;top:4px;inset-inline-start:8px;font-family:var(--px);font-size:12px;opacity:.6}
@@ -449,7 +450,7 @@ const qlook=n=>{n=+n;if(!n)return null;if(n>=9000){const q=BQ[n-9000];return q?{
  if(n>=8000){const x=WORDS[n-8000];return x?{g:'الشفرة',a:x}:null}
  if(n>=5000){const z=PUZ[n-5000];return z?{g:'اكشط واخسر',a:z.ans,c:z.cat}:null}
  const c=Math.floor((n-1)/1000),i=(n-1)%1000,it=FIXED[c]?.items[i];return it?{g:'تك تك',a:it.n}:null};
-const qpill=()=>{const n=qnum();return n?`<span class="pill qn" title="رقم السؤال للحكم">#${n}</span>`:''};
+const qpill=()=>'';const qpill0=()=>{const n=qnum();return n?`<span class="pill qn" title="رقم السؤال للحكم">#${n}</span>`:''};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hg=(i,f,run)=>`<svg class="hg ${run?'run':''}" id="hg${i}" viewBox="0 0 60 100" style="color:${col(i)}" aria-hidden="true"><defs><clipPath id="cl${i}"><polygon points="9,10 51,10 32,49 28,49"/><polygon points="28,51 32,51 51,90 9,90"/></clipPath></defs>
 <g clip-path="url(#cl${i})"><rect class="sd" id="st${i}" x="0" y="${10+(1-f)*39}" width="60" height="${f*39}"/><rect class="sd" id="sb${i}" x="0" y="${90-(1-f)*39}" width="60" height="${(1-f)*39}"/></g>
@@ -502,7 +503,7 @@ judge(){hb.innerHTML='<button class="ghost sm" id="tocover">رجوع</button>';
  <div style="display:flex;gap:10px"><input id="jcode" inputmode="numeric" maxlength="4" placeholder="الكود" value="${esc(J.code||'')}"><button id="jgo">اتصل</button></div>
  <p class="err" id="jerr">${esc(J.err||'')}</p></details><div id="jview">${judgeView()}</div></div>`},
 cover(){hb.innerHTML='';return `<section class="cover"><div class="cvbox"><canvas id="cv" width="320" height="180" aria-label="غلاف صولات وجولات: مدينة بكسل فيها برج ساعة وبرجين توأم وعماير وبيوت وشاطئ ونخلة، وبطل بكسل يمشي وينط"></canvas><div class="refaq"><img src="logo_px.png" alt="رفاق REFAQ"></div><canvas id="cvtop" width="320" height="180" aria-hidden="true"></canvas><button class="lightb" id="lights" aria-pressed="${S.night?'false':'true'}">${icon('bulb')}<span>${S.night?'شغّل الأنوار':'طفّ الأنوار'}</span></button><div class="cvtitle"><h2><span class="l1">صولات</span><span class="l2">وجولات</span></h2><p>MINI GAMES · 1 VS 1</p></div>
-<div class="cvbtns"><button class="go" id="start">ابدأ</button><button class="ghost sm" id="tojudge">أنا الحكم</button><button class="ghost sm" id="toplayer">أنا لاعب</button><button class="ghost sm" id="tocd">جوال الشفرة</button></div></div></section>`},
+<div class="cvbtns"><button class="go" id="start">ابدأ</button><button class="ghost sm" id="tojudge">أنا الحكم</button></div></div></section>`},
 home(){hb.innerHTML='<button class="ghost sm" id="tocover">الغلاف</button>';
  const team=t=>{const T=S.teams[t];return `<div class="team t${t}"><h4>الفريق ${t?'الأحمر':'الأزرق'}</h4>
  <label for="tn${t}">اسم الفريق</label><input id="tn${t}" data-tn="${t}" maxlength="18" value="${esc(T.name)}" placeholder="${t?'مثلًا: النمور':'مثلًا: الصقور'}">
@@ -619,7 +620,7 @@ cdApp(){hb.innerHTML='';return `<div class="ca"><div class="cahead">${gicon(3)}<
  <div id="jdiag">${J.room?'':diagHTML()}</div><div id="jtvs">${lobbyHTML()}</div>
  ${J.room?'':`<div class="cacode"><input id="jcode" inputmode="numeric" maxlength="4" placeholder="كود الشاشة" value="${esc(J.code||'')}"><button id="jgo">اتصل</button></div>`}<p class="err" id="jerr">${esc(J.err||'')}</p>
  <div id="caview">${caView()}</div></div>`},
-cdIntro(){const w=S.w;hb.innerHTML='';return `<div class="bdstage cdi"><div class="cdtitle">${gicon(3)}<b>الشفرة</b></div><p class="cdsub">${CD_WORDS} كلمات</p>${w.gs?`<div class="cd">${4-w.gs}</div>`:'<p class="cdhint">كل فريق: واحد يلمّح بكلمة وحدة، وخويه يخمّن</p>'}</div>`},
+cdIntro(){const w=S.w;hb.innerHTML='';return `<div class="bdstage cdi"><div class="cdtitle">${gicon(3)}<b>الشفرة</b></div><p class="cdsub">${CD_WORDS} كلمات</p>${w.gs>=1?`<div class="cd">${4-w.gs}</div>`:w.gs?'<p class="cdhint">استعدوا…</p>':`<div class="cdlobby"><div class="cdqr">${qrSvg(caURL())}</div><div class="cdsteps"><p class="cdhint">كل فريق: واحد يلمّح بكلمة وحدة، وخويه يخمّن</p><ol><li>اللي يلمّحون والحكم يمسحون الباركود بجوالاتهم</li><li>كل واحد يختار دوره واسمه</li><li>إذا صارت النقطة خضرا، اضغطوا «يلا نبدأ»</li></ol><button class="ok cdgo" id="cdGo">يلا نبدأ ▶</button></div></div>`}</div>`},
 cdPlay(){const w=S.w,T=S.teams,t=w.turn,g=w.ph==='guess',last=w.clues[w.clues.length-1];hb.innerHTML='';
  const top=w.ban?`<div class="cdban">الكلمة ${w.n}</div>`:g?`<p class="cdlab">تلميح ${esc(w.giver[t])}</p><div class="cdtop"><div class="cdclue" style="--tc:${col(t)}">${esc(last.txt)}</div><div class="tbox" id="cdt">${mmss(Math.ceil(w.left/1000))}</div></div><p class="cdhint"><b style="color:${col(t)}">${esc(w.guesser[t])}</b> يخمّن</p>`
   :`<p class="cdlab">يلمّح</p><div class="cdtop"><b class="cdname" style="color:${col(t)}">${esc(w.giver[t])}</b><div class="tbox${w.pend||!w.run?' paused':''}" id="cdt">${mmss(Math.ceil(w.left/1000))}</div></div><p class="cdhint">${w.pend?'وصل التلميح! الحكم يراجعه، والوقت واقف':!w.run?'⏸ الوقت واقف لين يضغط الحكم «ابدأ الوقت»':`يكتب تلميحه بالجوال، و<b style="color:${col(t)}">${esc(w.guesser[t])}</b> يخمّن`}</p>`;
@@ -629,8 +630,8 @@ cdPlay(){const w=S.w,T=S.teams,t=w.turn,g=w.ph==='guess',last=w.clues[w.clues.le
  const bar=g?`<div class="jbar"><button class="ok" id="cdOk">صح</button>${peekBtn(WORDS[w.wi],'الشفرة (مطوّل)')}<button class="wrong" id="cdNo">غلط</button></div>`
   :w.pend?`<div class="jbar"><button class="ok" id="cdAcc">موافقة</button>${peekBtn('التلميح: '+w.pend.txt+' · الشفرة: '+WORDS[w.wi],'شوف التلميح (مطوّل)')}<button class="wrong" id="cdRej">رفض</button></div>`
   :`<div class="jbar cdbar">${w.run?'':'<button class="ok" id="cdStart">▶ ابدأ الوقت</button>'}<input id="cdIn" maxlength="24" placeholder="أو اكتب التلميح هنا (كلمة وحدة)" autocomplete="off"><button class="ok" id="cdAdd">اعتمد التلميح</button>${peekBtn(WORDS[w.wi],'الشفرة (مطوّل)')}<button class="ghost sm" id="cdSkip">كلمة ثانية</button></div>`;
- return `<div class="score"><span class="pill">${esc(GAMES[3].name)}</span>${qpill()}${jchip()}<button class="jchip ghost sm" id="cdCtl">${S.cdCtl?'إخفاء الأزرار':'⌨ أزرار الشاشة'}</button></div>
- <div class="bdstage cdp">${top}<p class="cdlab" style="margin-top:8px">التلميحات</p><div class="cdcols">${cols}</div>${track}${foot}</div>${S.cdCtl?bar:''}`},
+ return `<div class="score"><span class="pill">${esc(GAMES[3].name)}</span>${qpill()}${jchip()}</div>
+ <div class="bdstage cdp">${foot}${top}<div class="cdcols">${cols}</div>${track}</div>${bar}`},
 cdRes(){const w=S.w,T=S.teams,r=w.res,lead=Math.abs(w.wins[0]-w.wins[1]),fin=cdFin(w);hb.innerHTML='';
  return `<div class="panel narrow" style="text-align:center"><p class="note">الشفرة كانت</p><div class="cdword">${esc(WORDS[w.wi])}</div>
  <h2 style="color:${r<0?'var(--b)':col(r)}">${r<0?'ما أحد جابها!':`${esc(w.guesser[r])} جابها! الكلمة لفريق ${esc(T[r].name)}`}</h2>
@@ -641,10 +642,10 @@ cdRes(){const w=S.w,T=S.teams,r=w.res,lead=Math.abs(w.wins[0]-w.wins[1]),fin=cdF
 bidRes(){
  const b=S.b,T=S.teams,t=b.holder,w=b.lastWin,done=b.wins[w]>=2;hb.innerHTML='';
  return `<div class="panel narrow" style="text-align:center"><p class="note">${esc(b.ans[t])} عدّد ${b.k} من ${b.bid} (${esc(BQ[b.q])})</p>
- <h2 style="color:${col(w)}">${b.ok?`كفو ${esc(b.ans[t])}! ما قرّش خويه`:`قرّش خويه! الجولة لـ${esc(T[w].name)}`}</h2>
+ <h2 style="color:${col(w)}">${b.ok?`كفو ${esc(b.ans[t])}! ما خذل خويه`:`خذل خويه! الجولة لفريق ${esc(T[w].name)}`}</h2>
  ${b.ok?`<p style="font-size:22px;font-weight:800">الجولة لـ<span style="color:${col(w)}">${esc(T[w].name)}</span></p>`:''}
  <p>${esc(T[0].name)} <span style="color:var(--a)">${pdots(2,b.wins[0])}</span> &nbsp; <span style="color:var(--b)">${pdots(2,b.wins[1])}</span> ${esc(T[1].name)}</p>
- <div id="bdlist" class="panel" style="text-align:center;margin-top:12px">${bdListHTML(b)}</div>
+ ${SAMPLE?`<div id="bdlist" class="panel" style="text-align:center;margin-top:12px">${bdListHTML(b)}</div>`:''}
  <div class="row grow"><button id="bdNext">${done?'النتيجة':'يلا الجولة الجاية'}</button></div></div>`},
 gameEnd(){
  const w=S.lastWin,p=S.teams;hb.innerHTML='<button class="ghost sm" id="home">إنهاء المباراة</button>';
@@ -901,7 +902,7 @@ const diagHTML=()=>{if(J.room&&J.tv)return '';const ok=s=>`<b style="color:var(-
 const EXT=!window.claude,ART_URL=EXT?location.href.split('#')[0]:'https://claude.ai/artifact/Ev62Ys3Wc6GgZjz5aKk86R';
 const judgeURL=()=>ART_URL+'#judge-'+S.code;
 function qrSvg(text){try{if(!window.qrcode)return '';const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let r='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))r+=`<rect x="${j}" y="${i}" width="1.02" height="1.02"/>`;return `<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges" role="img" aria-label="باركود الحكم"><g fill="#1b2338">${r}</g></svg>`}catch(e){return ''}}
-function jchip(){return (S.code?`<button class="jchip ghost sm" id="showqr">باركود الحكم · ${S.code}</button>`:'')+(inGame()==='bid'?'<button class="jchip ghost sm qqr" id="qQR">▦ باركود السؤال</button>':'')+(inGame()==='code'?'<button class="jchip ghost sm" id="caQR">▦ موقع التلميح والحكم</button>':'')}
+function jchip(){return '';return (S.code?`<button class="jchip ghost sm" id="showqr">باركود الحكم · ${S.code}</button>`:'')+(inGame()==='bid'?'<button class="jchip ghost sm qqr" id="qQR">▦ باركود السؤال</button>':'')+(inGame()==='code'?'<button class="jchip ghost sm" id="caQR">▦ موقع التلميح والحكم</button>':'')}
 const caURL=()=>ART_URL+'#shifra'+(S.code?'-'+S.code:'');
 function caModal(){const m=document.createElement('div');m.className='qrmodal';m.innerHTML=`<div style="position:relative"><button class="mback" data-mback="1" aria-label="رجوع">→</button>${qrSvg(caURL())}<p style="margin:8px 0 0;font-weight:800">موقع «الشفرة»: اللي يلمّح يكتب تلميحه، والحكم يوافق أو يرفض</p><p class="note">امسحه بجوال كل واحد يلمّح وجوال الحكم. إذا فتح الصفحة الأولى بدال الشفرة، يضغط «جوال الشفرة» تحت · اضغط في أي مكان للإغلاق</p></div>`;m.onclick=()=>m.remove();document.body.appendChild(m)}
 const qURL=()=>ART_URL+'#q-'+S.b.q+(S.code?'-'+S.code:'');
@@ -1146,8 +1147,9 @@ function bdCall(){const b=S.b;if(b.holder<0||S.screen!=='bid')return;bdList(b);b
 function bdOk(){const b=S.b;if(S.screen!=='bidAns'||b.lock)return;b.k++;sfx.fill(b.k,b.bid);const e=document.getElementById('bdk');if(e){e.textContent=b.k;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}const bx=document.querySelectorAll('#bdboxes i');if(bx[b.k-1])bx[b.k-1].classList.add('on');syncJudge();if(b.k>=b.bid){b.lock=1;pop('ok','كفو!',b.ans[b.holder]+' عدّد '+b.bid);setTimeout(()=>bdEnd(1),1300)}}
 function bdMinus(){const b=S.b;if(b.lock||b.k<=0)return;b.k--;const e=document.getElementById('bdk');if(e)e.textContent=b.k;const bx=document.querySelectorAll('#bdboxes i');if(bx[b.k])bx[b.k].classList.remove('on')}
 function bdEnd(ok){const b=S.b;b.lock=1;b.ok=ok;const w=ok?b.holder:1-b.holder;b.lastWin=w;b.wins[w]++;if(ok){const k=b.holder+':'+b.ans[b.holder];S.stats[k]=(S.stats[k]||0)+1;sfx.win()}else sfx.lose();S.screen='bidRes';render()}
-function startCode(){S.duelLog=null;S.w={n:0,wins:[0,0],used:S.cwUsed||[],step:0,first:S.gamesPlayed%2,gs:0};S.screen='cdIntro';render();
- const w=S.w,at=(ms,f)=>setTimeout(()=>{if(S.w===w&&S.screen==='cdIntro')f()},ms);[1,2,3].forEach(n=>at(900+(n-1)*900,()=>{w.gs=n;sfx.beep();render()}));at(3700,cdWord)}
+function startCode(){S.duelLog=null;S.w={n:0,wins:[0,0],used:S.cwUsed||[],step:0,first:S.gamesPlayed%2,gs:0};S.screen='cdIntro';render()}
+function cdGo(){const w=S.w;if(!w||S.screen!=='cdIntro'||w.gs)return;w.gs=0.5;render();const at=(ms,f)=>setTimeout(()=>{if(S.w===w&&S.screen==='cdIntro')f()},ms);[1,2,3].forEach(n=>at(900+(n-1)*900,()=>{w.gs=n;sfx.beep();render()}));at(3700,cdWord)}
+
 function cdPick(w){let free=WORDS.map((_,i)=>i).filter(i=>!w.used.includes(i));if(!free.length){w.used.length=0;free=WORDS.map((_,i)=>i)}w.wi=free[Math.floor(Math.random()*free.length)];w.used.push(w.wi);S.cwUsed=w.used}
 function cdWord(){const w=S.w;w.n++;w.giver=[peek(0),peek(1)];S.rot[0]++;S.rot[1]++;w.guesser=[peek(0),peek(1)];cdPick(w);
  w.clues=[];w.turn=(w.first+w.n+1)%2;w.ph='clue';w.run=0;w.left=CD_T;w.pend=null;w.rej='';w.lock=0;w.res=-1;w.step++;w.ban=1;S.screen='cdPlay';sfx.call();render();
@@ -1314,7 +1316,7 @@ document.addEventListener('click',e=>{
  if(id==='bdOk'){bdOk();return}
  if(id==='bdPeek'){const b=S.b;const m=document.createElement('div');m.className='qrmodal';m.innerHTML=`<div style="position:relative;max-width:min(760px,94vw)"><button class="mback" data-mback="1" aria-label="رجوع">→</button><div id="bdlist">${bdListHTML(b)||'<p class="note">ما فيه قائمة للحين</p>'}</div><p class="note">اضغط في أي مكان للإغلاق</p></div>`;m.onclick=()=>m.remove();document.body.appendChild(m);return}
  if(id==='bdMinus'){bdMinus();return}
- if(id==='bdFail'){const b=S.b;if(!b.lock){b.lock=1;pop('bad','قرّشه!',b.ans[b.holder]+' عدّد '+b.k+' من '+b.bid);setTimeout(()=>bdEnd(0),1400)}return}
+ if(id==='bdFail'){const b=S.b;if(!b.lock){b.lock=1;pop('bad','خذله!',b.ans[b.holder]+' عدّد '+b.k+' من '+b.bid);setTimeout(()=>bdEnd(0),1400)}return}
  if(id==='bdNext'){bdNext();return}
  if(id==='start'){S.screen=S.teams[0].name?'home':'home';render();return}
  if(id==='tocover'){S.screen='cover';render();return}
@@ -1322,6 +1324,7 @@ document.addEventListener('click',e=>{
  if(id==='toplayer'){S.screen='player';render();return}
  if(id==='tocd'){S.screen='cdApp';render();if(ROOM)lobbyWatch();return}
  if(id==='cdStart'){cdStart();return}
+ if(id==='cdGo'){cdGo();return}
  if(id==='cdCtl'){S.cdCtl=!S.cdCtl;render();return}
  if(d.pme!=null){const [t,i]=d.pme.split(':').map(Number);const m=J.tv?.teams?.[t]?.m?.[i];if(m!=null){P.t=t;P.name=String(m);try{localStorage.setItem('sw-me',JSON.stringify(P))}catch(e){}playerRender();caRender()}return}
  if(d.carole){CA.role=d.carole==='judge'?'judge':'giver';try{localStorage.setItem('sw-carole',CA.role)}catch(e){}if(J.room)J.room.presence({role:CA.role==='judge'?'judge':'player'}).catch(()=>{});caRender();return}
