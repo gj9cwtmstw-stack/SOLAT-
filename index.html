@@ -574,8 +574,13 @@ function newPic(){
  const other=shuffle(p.filter(x=>x!==k&&!same.includes(x)));
  g.opts=shuffle([k,...shuffle(same).slice(0,3),...other].slice(0,4));
 }
-function nextPair(){return [0,1].map(t=>{const m=S.teams[t].members;return m[S.rot[t]%m.length]})}
-function startDuel(){const g=S.g;g.pl=nextPair();S.rot=S.rot.map(r=>r+1);g.log=[];g.clocks=[TIME,TIME];g.turn=(g.duel-1+S.firstOf)%2;g.frozen=0;g.count=3000;g.paused=false;newPic();S.screen='duel';render()}
+// match-ups: every player of team 1 meets every player of team 2 once before any pair repeats (1v2, 3v4, then 1v4, 3v2 ...)
+function pairIdx(k){const a=S.teams[0].members.length,b=S.teams[1].members.length;k=((k%(a*b))+a*b)%(a*b);const gcd=(x,y)=>y?gcd(y,x%y):x,L=a*b/gcd(a,b);return[k%a,(k+Math.floor(k/L))%b]}
+function pairAt(k){const p=pairIdx(k);return[S.teams[0].members[p[0]],S.teams[1].members[p[1]]]}
+function facePair(){S.pk=S.pk||0;return pairAt(S.pk++)}
+const mate=(t,n)=>{const m=S.teams[t].members;return m.length>1?m[(m.indexOf(n)+1)%m.length]:n};
+function nextPair(){return pairAt(S.pk||0)}
+function startDuel(){const g=S.g;g.pl=facePair();g.log=[];g.clocks=[TIME,TIME];g.turn=(g.duel-1+S.firstOf)%2;g.frozen=0;g.count=3000;g.paused=false;newPic();S.screen='duel';render()}
 function startGame(){if(gGate(0))return;warm();S.duelLog=null;S.g={duel:1,wins:[0,0],used:[]};S.firstOf=fT();startDuel()}
 const libTiles=play=>Array.from({length:SLOTS},(_,i)=>{const g=GAMES[i],wn=play&&S.won?S.won[i]:null;
  if(g&&wn!=null&&S.teams)return `<div class="tile on locked" style="--tc:${col(wn)}" aria-label="${esc(g.name)} مقفلة، فاز فيها ${esc(S.teams[wn].name)}"><span class="n">${i+1}</span><s>${esc(g.name)}</s><svg class="lock" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b2338" d="M3 0h6v1h1v5h-2v-4h-4v4h-2v-5h1z"/><path fill="#1b2338" d="M0 6h12v8h-12z"/><path fill="#eef1f5" d="M1 7h10v6h-10z"/><path fill="#1b2338" d="M5 8h2v2h-1v2h-1z"/></svg><b class="lkt">${esc(S.teams[wn].name)}</b><small class="lk">فاز فيها</small></div>`;
@@ -701,7 +706,7 @@ scSteal(){
  <div class="jbar"><button class="ok" id="stOk">صح، سرقوها</button>${peekBtn(pz.ans)}<button class="wrong" id="stNo">غلط</button></div></div>`},
 scratchRes(){
  const h=S.h,T=S.teams,t=h.team,pz=PUZ[h.pz],last=h.turn+1>=h.order.length;hb.innerHTML='';
- let next='';if(!last){const nt=h.order[h.turn+1];next=`<p class="vs">الدور الجاي: <b style="background:${col(nt)}">${esc(peek(nt))}</b> من ${esc(T[nt].name)}</p>`}
+ let next='';if(!last){const nt=h.order[h.turn+1];next=`<p class="vs">الدور الجاي: <b style="background:${col(nt)}">${esc((h.turn+1)%2?h.pr[nt]:nextPair()[nt])}</b> من ${esc(T[nt].name)}</p>`}
  return `<div class="panel narrow" style="text-align:center"><p class="note">الجواب: ${esc(pz.ans)}</p>
  <h2 style="color:${h.got?col(t):'var(--b)'}">${h.got?`${esc(h.player)} جاب ${ar(h.got)} نقطة!`:`راحت على ${esc(h.player)}`}</h2>${h.stole?`<p style="font-size:24px;font-weight:900;color:${col(1-t)}">${esc(T[1-t].name)} سرقوها وأخذوا ${h.stole} نقطة!</p>`:''}
  <p class="tot"><span class="pill" style="border-color:var(--a)">${esc(T[0].name)}: ${ar(h.score[0])}</span><span class="pill" style="border-color:var(--b)">${esc(T[1].name)}: ${ar(h.score[1])}</span></p>${next}
@@ -1373,7 +1378,7 @@ function startScratch(){if(gGate(1))return;S.duelLog=null;
  S.h={order,turn:-1,score:[0,0]};S.usedPz=S.usedPz||[];scTurn();
 }
 function scTurn(){
- const h=S.h;h.turn++;const t=h.team=h.order[h.turn];h.player=peek(t);S.rot[t]++;
+ const h=S.h;h.turn++;const t=h.team=h.order[h.turn];if(h.turn%2===0)h.pr=facePair();h.player=h.pr[t];
  const okc=i=>!S.scSel||!S.scSel.length||S.scSel.includes(PUZ[i].cat);let all=PUZ.map((_,i)=>i).filter(okc);if(!all.length)all=PUZ.map((_,i)=>i);let free=all.filter(i=>!S.usedPz.includes(i));if(!free.length){S.usedPz=S.usedPz.filter(i=>!all.includes(i));free=all}
  h.pz=free[Math.floor(Math.random()*free.length)];S.usedPz.push(h.pz);
  h.pts=SC_START;h.left=(S.scTime??60)*1000;h.wrong=0;h.open=[0,0,0,0,0,0];h.reveal=false;h.got=0;h.stole=0;h.lock=0;h.step=(h.step||0)+1;S.screen='scratch';render();
@@ -1397,7 +1402,7 @@ async function bdList(b){const q=BQ[b.q],qi=b.q;if(b.lists?.[qi]){b.list=b.lists
 const bdListHTML=b=>b.list&&b.list.length?`<h3>أجوبة صحيحة للمقارنة</h3><div class="answ">${b.list.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:b.listSt?`<p class="note">${esc(b.listSt)}</p>`:'';
 function startBid(){if(gGate(2))return;S.duelLog=null;S.b={round:0,wins:[0,0],used:S.bqUsed||[],step:0};bdRound()}
 function bdRound(){const b=S.b;b.round++;b.ans=[];b.bidder=[];
- [0,1].forEach(t=>{const m=S.teams[t].members;b.ans[t]=peek(t);S.rot[t]++;b.bidder[t]=m.length>1?peek(t):b.ans[t]});
+ {const pr=facePair();[0,1].forEach(t=>{b.ans[t]=pr[t];b.bidder[t]=mate(t,pr[t])})}
  let free=BQ.map((_,i)=>i).filter(i=>!b.used.includes(i));if(!free.length){b.used.length=0;free=BQ.map((_,i)=>i)}b.q=free[Math.floor(Math.random()*free.length)];b.used.push(b.q);S.bqUsed=b.used;
  b.bid=0;b.holder=-1;b.hist=[];b.tb=[0,0];b.gs=0;b.first=(fT()+b.round+1)%2;b.k=0;b.ok=0;b.lock=0;b.step++;S.screen='bidBrief';render()}
 function bdRole(t,name,role){const b=S.b,M=S.teams[t]?.members;if(!M||!M.includes(name)||S.screen!=='bidBrief')return;const other=()=>M.find(m=>m!==name)??name;if(role==='bid'){b.bidder[t]=name;if(M.length>1&&b.ans[t]===name)b.ans[t]=other()}else{b.ans[t]=name;if(M.length>1&&b.bidder[t]===name)b.bidder[t]=other()}tone(620,.05);render()}
@@ -1450,7 +1455,7 @@ function tpFix(t){const p=S.p,c=p&&p.c;if(!c||S.screen!=='tpRev')return;p.sc[t]-
 function tpNext(){const p=S.p;if(!p||S.screen!=='tpRev')return;if(p.ri+1>=p.r){if(p.sc[0]!==p.sc[1]){awardPoint(p.sc[0]>p.sc[1]?0:1);return}p.r++}tpRound()}
 function hdNext(){const d=S.d;if(!d||S.screen!=='hdRes')return;if(Math.max(...d.wins)>=HD_WIN){awardPoint(d.wins[0]>d.wins[1]?0:1);return}hdPuzzle()}
 function startOscar(){if(gGate(4))return;S.duelLog=null;const f=fT(),turns=[];for(let i=0;i<OS_TURNS;i++)turns.push(f,1-f);S.o={turns,ti:-1,sc:[0,0],used:S.osUsed||[],st:0};osTurn()}
-function osTurn(){const o=S.o;o.ti++;const t=o.turns[o.ti],actor=peek(t);S.rot[t]++;let free=OSW.map((_,i)=>i).filter(i=>!o.used.includes(i));if(free.length<OS_N){o.used.length=0;free=OSW.map((_,i)=>i)}
+function osTurn(){const o=S.o;o.ti++;const t=o.turns[o.ti];if(o.ti%2===0)o.pr=facePair();const actor=o.pr[t];let free=OSW.map((_,i)=>i).filter(i=>!o.used.includes(i));if(free.length<OS_N){o.used.length=0;free=OSW.map((_,i)=>i)}
  const w=[];while(w.length<OS_N){const k=free.splice(Math.floor(Math.random()*free.length),1)[0];w.push(k);o.used.push(k)}S.osUsed=o.used;
  o.st++;o.c={team:t,actor,w,q:w.map((_,i)=>i),got:[],left:OS_T,run:0,step:o.st};S.screen='osBrief';sfx.call();render()}
 function osStart(){const o=S.o;if(!o||S.screen!=='osBrief')return;o.c.run=1;S.screen='osPlay';sfx.go();render()}
@@ -1464,7 +1469,7 @@ function startCode(){S.duelLog=null;S.w={n:0,wins:[0,0],used:S.cwUsed||[],step:0
 function cdGo(){const w=S.w;if(!w||S.screen!=='cdIntro'||w.gs)return;if(!w.rl){w.rl=1;roul(()=>{w.first=fT();S.screen='cdIntro';render();cdGo()});return}w.gs=0.5;render();const at=(ms,f)=>setTimeout(()=>{if(S.w===w&&S.screen==='cdIntro')f()},ms);[1,2,3].forEach(n=>at(900+(n-1)*900,()=>{w.gs=n;sfx.beep();render()}));at(3700,cdWord)}
 
 function cdPick(w){let free=WORDS.map((_,i)=>i).filter(i=>!w.used.includes(i));if(!free.length){w.used.length=0;free=WORDS.map((_,i)=>i)}w.wi=free[Math.floor(Math.random()*free.length)];w.used.push(w.wi);S.cwUsed=w.used}
-function cdWord(){const w=S.w;w.n++;w.giver=[peek(0),peek(1)];S.rot[0]++;S.rot[1]++;w.guesser=[peek(0),peek(1)];cdPick(w);
+function cdWord(){const w=S.w;w.n++;w.giver=facePair();w.guesser=[mate(0,w.giver[0]),mate(1,w.giver[1])];cdPick(w);
  w.clues=[];w.turn=(w.first+w.n+1)%2;w.ph='clue';w.run=0;w.left=CD_T;w.pend=null;w.rej='';w.lock=0;w.res=-1;w.step++;w.ban=1;S.screen='cdPlay';sfx.call();render();
  setTimeout(()=>{if(S.w===w&&w.ban){w.ban=0;render()}},1700)}
 function cdSkip(){const w=S.w;if(S.screen!=='cdPlay'||w.lock)return;cdPick(w);w.clues=[];w.ph='clue';w.run=0;w.left=CD_T;w.pend=null;w.rej='';w.step++;sfx.raise(1);render()}
@@ -1576,7 +1581,7 @@ document.addEventListener('click',e=>{
  if(id==='rst'){rstModal();return}
  if(id==='rstNo'){closeRst();return}
  if(id==='rstGame'){const gm=inGame();closeRst(false);if(gm==='tick')startGame();else if(gm==='scratch')startScratch();else if(gm==='bid')startBid();else if(gm==='code')startCode();return}
- if(id==='rstMatch'){closeRst(false);S.won={};S.roundReset=false;S.teams.forEach(t=>t.pts=0);S.stats={};S.hist=[];S.streak=null;S.gamesPlayed=0;S.g=null;S.h=null;S.duelLog=null;S.screen='pick';render();return}
+ if(id==='rstMatch'){closeRst(false);S.won={};S.roundReset=false;S.teams.forEach(t=>t.pts=0);S.stats={};S.hist=[];S.streak=null;S.pk=0;S.gamesPlayed=0;S.g=null;S.h=null;S.duelLog=null;S.screen='pick';render();return}
  if(id==='fs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}return}
  if(d.addm!=null){const t=+d.addm;S.teams[t].members.push('');saveTeams();render();document.getElementById('tm'+t+'_'+(S.teams[t].members.length-1))?.focus();return}
  if(d.rmm){const[t,j]=d.rmm.split(':').map(Number);S.teams[t].members.splice(j,1);saveTeams();render();return}
@@ -1597,7 +1602,7 @@ document.addEventListener('click',e=>{
   if(S.teams[0].name===S.teams[1].name){er.textContent='لازم اسم الفريقين يختلف';return}
   if(S.teams.some(t=>t.members.some(m=>!m))){er.textContent='اكتبوا اسم كل لاعب، أو احذفوا الخانة الفاضية';return}
   if(S.teams.some(t=>new Set(t.members).size!==t.members.length)){er.textContent='فيه اسمين متشابهين في نفس الفريق';return}
-  saveTeams();S.won={};S.roundReset=false;S.teams.forEach(t=>t.pts=0);S.rot=[0,0];S.stats={};S.hist=[];S.streak=null;S.gamesPlayed=0;S.code=S.code||String(1000+Math.floor(Math.random()*9000));tone(660);S.screen='pick';render();return}
+  saveTeams();S.won={};S.roundReset=false;S.teams.forEach(t=>t.pts=0);S.rot=[0,0];S.stats={};S.hist=[];S.streak=null;S.pk=0;S.gamesPlayed=0;S.code=S.code||String(1000+Math.floor(Math.random()*9000));tone(660);S.screen='pick';render();return}
  if(id==='pause'||id==='resume'){S.g.paused=!S.g.paused;render();return}
  if(S.screen==='duel'){const g=S.g;if(g.paused||g.count>0||g.frozen>0)return;
   if(d.ans!=null){d.ans===g.pic?correct():freeze(true);return}
@@ -1677,7 +1682,7 @@ document.addEventListener('click',e=>{
  if(id==='qgo'){const v=document.getElementById('qn').value.replace(/[^0-9٠-٩]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),r=qlook(v),o=document.getElementById('qans');if(o)o.innerHTML=r?`<small>${esc(r.g)}${r.c?' · '+esc(r.c):''}</small>${esc(r.a)}`:'<small>ما لقيت هالرقم، تأكد منه</small>';return}
  if(id==='jgo'){judgeConnect(document.getElementById('jcode').value.trim());return}
  if(d.jact&&J.room&&J.tv){J.room.emit('judge',{act:d.jact,t:d.jt,step:J.tv.step}).catch(e=>{J.err=e&&e.code==='not_permitted'?'حسابك يقدر يشوف بس، ما يقدر يرسل. لازم صاحب الموقع يعطيك صلاحية «Contributor» أو أعلى، أو افتح بحسابه.':'الشاشة ما استقبلت، جرّب مرة ثانية';const je=document.getElementById('jerr');if(je)je.textContent=J.err});tone(700,.08);return}
- if(id==='rematch'){S.won={};S.roundReset=false;S.teams.forEach(t=>t.pts=0);S.stats={};S.hist=[];S.streak=null;S.gamesPlayed=0;S.screen='pick';render();return}
+ if(id==='rematch'){S.won={};S.roundReset=false;S.teams.forEach(t=>t.pts=0);S.stats={};S.hist=[];S.streak=null;S.pk=0;S.gamesPlayed=0;S.screen='pick';render();return}
 });
 
 const start=async d=>{await loadCats();const hm=/^#judge-(\d{4})$/.exec(location.hash),qm=/^#q-(\d+)(?:-(\d{4}))?$/.exec(location.hash),cm=/^#(?:shifra|play)(?:-(\d{4}))?$/.exec(location.hash);if(location.hash==='#thumb')document.body.classList.add('thumb');if(d&&d.screen){S=d;if(S.screen==='judge'||S.screen==='player'||S.screen==='cdApp')S.screen='cover';if(S.g)S.g.paused=true;if(S.screen==='duel'&&S.g&&!item(S.g.pic))S.screen='home';if(!S.teams||(['duel','duelEnd'].includes(S.screen)&&!S.g?.pl)||(['scratch','scSteal','scratchRes'].includes(S.screen)&&!S.h)||(['cdIntro','cdPlay','cdRes'].includes(S.screen)&&(!S.w||S.screen==='cdIntro'))||S.screen==='gIntro')S.screen='home'}if(hm){S.screen='judge';J.code=hm[1]}else if(cm){S.screen='cdApp';J.code=cm[1]||''}else if(qm){S.screen='qpage';Q.qi=Math.min(+qm[1],BQ.length-1);Q.code=qm[2]||''}else if(location.hash==='#thumb')S.screen='cover';render();last=performance.now();setInterval(loop,50);if(cm&&cm[1]){(async()=>{for(let i=0;i<40&&!ROOM;i++)await new Promise(r=>setTimeout(r,500));if(ROOM&&!J.room)judgeConnect(cm[1])})()}if(qm&&Q.code){(async()=>{for(let i=0;i<40&&!ROOM;i++)await new Promise(r=>setTimeout(r,500));if(ROOM)judgeConnect(Q.code)})()}if(hm){const w=async()=>{for(let i=0;i<40&&!ROOM;i++)await new Promise(r=>setTimeout(r,500));judgeConnect(hm[1])};w()}};
