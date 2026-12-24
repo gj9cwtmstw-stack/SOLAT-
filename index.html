@@ -83,7 +83,7 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:0;b
 .who{font-weight:900;font-size:20px}
 .who .c{padding:0 12px;border:2px solid #fff}
 .frozen{font-weight:900;font-size:clamp(40px,9vw,72px);color:#9cc3e6}
-.frozen small{display:block;font-size:20px;color:#fff;opacity:.8;font-weight:600}
+.frzw{position:relative;min-height:0;display:grid}.frzw>.pslot{filter:saturate(.4) brightness(.75)}.frzov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,24,48,.62);border:3px solid #9cc3e6}.frozen small{display:block;font-size:20px;color:#fff;opacity:.8;font-weight:600}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .choices button{background:var(--dk);font-size:22px;min-height:62px;box-shadow:4px 4px 0 #ffffff55}
 .pass{background:var(--a)}
@@ -631,7 +631,7 @@ duel(){
  let st;
  if(g.paused)st=`<div class="mid"><h2>متوقف</h2><div class="row"><button id="resume">كمّل</button></div></div>`;
  else if(g.count>0)st=`<div class="mid"><div class="who">المواجهة ${ar(g.duel)}</div><div class="vs"><b style="background:var(--a)">${esc(p[0].name)}</b> ضد <b style="background:var(--b)">${esc(p[1].name)}</b></div><div class="who">يبدأ ${esc(p[g.turn].name)}</div><div class="count" id="cd">${Math.ceil(g.count/1000)}</div></div>`;
- else if(g.frozen>0)st=`<div class="mid"><div class="frozen">متجمد! <span id="fz">${ar(Math.ceil(g.frozen/1000))}</span><small>${esc(p[g.turn].name)}، ساعتك تمشي…</small></div></div>`;
+ else if(g.frozen>0){const it=item(g.pic);st=`<div class="who">دور <span class="c" style="background:${col(g.turn)}">${esc(p[g.turn].name)}</span></div><div class="frzw">${picView(it)}<div class="frzov"><div class="frozen">متجمد! <span id="fz">${ar(Math.ceil(g.frozen/1000))}</span><small>${esc(p[g.turn].name)}، ساعتك تمشي…</small></div></div></div><div class="jbar"><button class="ok" disabled>صح</button><button class="pass" disabled>باس</button></div>`}
  else{const it=item(g.pic);st=`<div class="who">دور <span class="c" style="background:${col(g.turn)}">${esc(p[g.turn].name)}</span></div>${picView(it)}
  ${S.mode==='choices'?`<div class="choices">${g.opts.map(o=>`<button data-ans="${o}">${esc(item(o).n)}</button>`).join('')}</div><button class="pass" id="pass">باس</button>`
  :`<div class="jbar"><button class="ok" id="ok">صح</button>${peekBtn(it.n)}<button class="pass" id="pass">باس</button></div>`}`}
@@ -1285,7 +1285,7 @@ async function judgeConnect(code){
   J.room.onPeers(ch=>{const t=ch.peers.find(p=>!p.isMe&&p.presence&&p.presence.role==='tv');J.tv=t?t.presence:null;judgeRender();playerRender();if(S.screen==='qpage')qpRender();if(S.screen==='cdApp')caRender()});render()}
  catch(e){J.err='ما قدرت أتصل، جرب مرة ثانية.';render()}}
 function setHH(){const h=document.querySelector('header');document.documentElement.style.setProperty('--hh',(h&&h.offsetParent?h.offsetHeight:0)+'px')}addEventListener('resize',setHH);
-let lastScr='';function render(){cancelAnimationFrame(cvRaf);let chg=0;if(S.screen!==lastScr){S.more=0;lastScr=S.screen;chg=1}document.body.classList.toggle('cdapp',S.screen==='cdApp');const bk=document.getElementById('back');if(bk)bk.hidden=(S.screen==='cover'&&!document.fullscreenElement)||document.body.classList.contains('thumb');const rb=document.getElementById('rst');if(rb)rb.hidden=!S.teams||['cover','home','judge','player','setup','qpage'].includes(S.screen);app.innerHTML=V[S.screen]();setHH();if(chg&&S.screen!=='cover'){app.classList.remove('scrin');void app.offsetWidth;app.classList.add('scrin')}if(S.screen==='cover')drawCover();const sl=app.querySelector('.pslot[data-src]');if(sl)sl.appendChild(imgEl(sl.dataset.src));if(S.screen==='scratch')setupScratch();syncJudge();if(S.screen==='matchEnd'){if(!fx||fx.lite)party()}else if(fx&&!fx.lite)stopParty()}
+let lastScr='';function render(){cancelAnimationFrame(cvRaf);let chg=0;if(S.screen!==lastScr){S.more=0;lastScr=S.screen;chg=1}document.body.classList.toggle('cdapp',S.screen==='cdApp');const bk=document.getElementById('back');if(bk)bk.hidden=(S.screen==='cover'&&!document.fullscreenElement)||document.body.classList.contains('thumb');const rb=document.getElementById('rst');if(rb)rb.hidden=!S.teams||['cover','home','judge','player','setup','qpage'].includes(S.screen);app.innerHTML=V[S.screen]();setHH();if(chg&&S.screen!=='cover'){app.classList.remove('scrin');void app.offsetWidth;app.classList.add('scrin');clearTimeout(window.scrT);window.scrT=setTimeout(()=>app.classList.remove('scrin'),550)}if(S.screen==='cover')drawCover();const sl=app.querySelector('.pslot[data-src]');if(sl)sl.appendChild(imgEl(sl.dataset.src));if(S.screen==='scratch')setupScratch();syncJudge();if(S.screen==='matchEnd'){if(!fx||fx.lite)party()}else if(fx&&!fx.lite)stopParty()}
 let fx=null;
 function party(W,quiet){
  stopParty();const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d');
